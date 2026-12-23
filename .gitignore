@@ -1,0 +1,19 @@
+# Build output
+dist/
+standalone.html
+
+# Large/raw local archive files (kept locally; not deployed or needed in repo)
+data/la_coroner_locations.csv
+data/cases_bundle.json
+data/full_archive_clean.json
+data/enriched_cache.json
+data/archive_pages/
+
+# Unused legacy banner originals
+assets/banner.jpg
+assets/banner_web.jpg
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store

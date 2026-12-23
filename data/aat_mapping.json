@@ -1,0 +1,985 @@
+{
+  "Alley": {
+    "aatId": "300008248",
+    "aatLabel": "alleys (streets)",
+    "aatUri": "https://vocab.getty.edu/aat/300008248",
+    "hierarchy": [
+      "<roads by form>",
+      "streets",
+      "<streets by form>",
+      "alleys (streets)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Ambulance": {
+    "aatId": "300212618",
+    "aatLabel": "ambulances",
+    "aatUri": "https://vocab.getty.edu/aat/300212618",
+    "hierarchy": [
+      "<freewheeled vehicles by form or function>",
+      "<service and utility vehicles>",
+      "emergency vehicles",
+      "ambulances"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Aqueduct & Lake": {
+    "aatId": "300006165",
+    "aatLabel": "aqueducts",
+    "aatUri": "https://vocab.getty.edu/aat/300006165",
+    "hierarchy": [
+      "hydraulic structures",
+      "<hydraulic structures by function>",
+      "water distribution structures",
+      "aqueducts"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Bar & Restaurant": {
+    "aatId": "300005182",
+    "aatLabel": "restaurants",
+    "aatUri": "https://vocab.getty.edu/aat/300005182",
+    "hierarchy": [
+      "<single built works by function>",
+      "commercial buildings",
+      "<eating and drinking buildings>",
+      "restaurants"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Beach": {
+    "aatId": "300008816",
+    "aatLabel": "beaches",
+    "aatUri": "https://vocab.getty.edu/aat/300008816",
+    "hierarchy": [
+      "natural landscapes",
+      "landforms (terrestrial)",
+      "shores (landforms)",
+      "beaches"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Bridge & Tunnel": {
+    "aatId": "300007899",
+    "aatLabel": "tunnels",
+    "aatUri": "https://vocab.getty.edu/aat/300007899",
+    "hierarchy": [
+      "<single built works by function>",
+      "transportation structures",
+      "<transportation structures by form>",
+      "tunnels"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Bus & Stop": {
+    "aatId": "300003837",
+    "aatLabel": "bus stops",
+    "aatUri": "https://vocab.getty.edu/aat/300003837",
+    "hierarchy": [
+      "transportation elements",
+      "<road and roadside elements>",
+      "pedestrian facilities",
+      "bus stops"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Canyon": {
+    "aatId": "300008763",
+    "aatLabel": "canyons",
+    "aatUri": "https://vocab.getty.edu/aat/300008763",
+    "hierarchy": [
+      "natural landscapes",
+      "landforms (terrestrial)",
+      "fluvial landforms",
+      "canyons"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Construction Site": {
+    "aatId": "300312090",
+    "aatLabel": "construction sites",
+    "aatUri": "https://vocab.getty.edu/aat/300312090",
+    "hierarchy": [
+      "complexes (buildings and sites)",
+      "<complexes by function>",
+      "sites (locations)",
+      "construction sites"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Driveway": {
+    "aatId": "300008280",
+    "aatLabel": "driveways",
+    "aatUri": "https://vocab.getty.edu/aat/300008280",
+    "hierarchy": [
+      "transportation spaces",
+      "roads",
+      "<roads by function>",
+      "driveways"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "ER & Urgent Care": {
+    "aatId": "300004540",
+    "aatLabel": "emergency rooms",
+    "aatUri": "https://vocab.getty.edu/aat/300004540",
+    "hierarchy": [
+      "rooms and spaces",
+      "<rooms and spaces by building type>",
+      "health facility spaces",
+      "emergency rooms"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Encampment": {
+    "aatId": "300005694",
+    "aatLabel": "tents (portable buildings)",
+    "aatUri": "https://vocab.getty.edu/aat/300005694",
+    "hierarchy": [
+      "<single built works by design>",
+      "portable buildings",
+      "demountable buildings",
+      "tents (portable buildings)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Field & Desert": {
+    "aatId": "300008072",
+    "aatLabel": "open spaces",
+    "aatUri": "https://vocab.getty.edu/aat/300008072",
+    "hierarchy": [
+      "Objects Facet",
+      "Built Environment (hierarchy name)",
+      "Open Spaces and Site Elements (hierarchy name )",
+      "open spaces"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Flood Channel": {
+    "aatId": "300006116",
+    "aatLabel": "culverts",
+    "aatUri": "https://vocab.getty.edu/aat/300006116",
+    "hierarchy": [
+      "hydraulic structures",
+      "<hydraulic structures by function>",
+      "drainage structures",
+      "culverts"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Freeway & Ramp": {
+    "aatId": "300008220",
+    "aatLabel": "highways",
+    "aatUri": "https://vocab.getty.edu/aat/300008220",
+    "hierarchy": [
+      "transportation spaces",
+      "roads",
+      "<roads by form>",
+      "highways"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Garage": {
+    "aatId": "300007806",
+    "aatLabel": "garages",
+    "aatUri": "https://vocab.getty.edu/aat/300007806",
+    "hierarchy": [
+      "<single built works by function>",
+      "storage facilities",
+      "vehicle storage buildings",
+      "garages"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Gas Station": {
+    "aatId": "300007815",
+    "aatLabel": "service stations",
+    "aatUri": "https://vocab.getty.edu/aat/300007815",
+    "hierarchy": [
+      "transportation structures",
+      "transportation buildings",
+      "road transportation structures",
+      "service stations"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Hallway & Stairs": {
+    "aatId": "300004264",
+    "aatLabel": "lobbies",
+    "aatUri": "https://vocab.getty.edu/aat/300004264",
+    "hierarchy": [
+      "rooms and spaces",
+      "<rooms and spaces by function>",
+      "entrance spaces",
+      "lobbies"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Harbor & Dock": {
+    "aatId": "300008678",
+    "aatLabel": "harbors",
+    "aatUri": "https://vocab.getty.edu/aat/300008678",
+    "hierarchy": [
+      "landscapes (environments)",
+      "natural landscapes",
+      "bodies of water (natural)",
+      "harbors"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Hillside": {
+    "aatId": "300008023",
+    "aatLabel": "embankments",
+    "aatUri": "https://vocab.getty.edu/aat/300008023",
+    "hierarchy": [
+      "<single built works by location or context>",
+      "<single built works by location: topographical>",
+      "earthworks (engineering works)",
+      "embankments"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Hospital": {
+    "aatId": "300006726",
+    "aatLabel": "medical centers",
+    "aatUri": "https://vocab.getty.edu/aat/300006726",
+    "hierarchy": [
+      "institutional buildings",
+      "health and welfare buildings",
+      "health facilities",
+      "medical centers"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Hotel & Lodging": {
+    "aatId": "300007166",
+    "aatLabel": "hotels (built public accommodations)",
+    "aatUri": "https://vocab.getty.edu/aat/300007166",
+    "hierarchy": [
+      "<single built works by specific type>",
+      "<single built works by function>",
+      "public accommodations",
+      "hotels (built public accommodations)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "ICU": {
+    "aatId": "300004552",
+    "aatLabel": "intensive care units",
+    "aatUri": "https://vocab.getty.edu/aat/300004552",
+    "hierarchy": [
+      "<rooms and spaces by building type>",
+      "health facility spaces",
+      "hospital wards",
+      "intensive care units"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Industrial Site": {
+    "aatId": "300006231",
+    "aatLabel": "industrial buildings",
+    "aatUri": "https://vocab.getty.edu/aat/300006231",
+    "hierarchy": [
+      "<single built works by specific type>",
+      "<single built works by function>",
+      "industrial structures",
+      "industrial buildings"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Roof & Utility": {
+    "aatId": "300432014",
+    "aatLabel": "utility buildings",
+    "aatUri": "https://vocab.getty.edu/aat/300432014",
+    "hierarchy": [
+      "<single built works by function>",
+      "industrial structures",
+      "temporary alphabetical list: industrial structures",
+      "utility buildings"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Intersection": {
+    "aatId": "300003871",
+    "aatLabel": "intersections",
+    "aatUri": "https://vocab.getty.edu/aat/300003871",
+    "hierarchy": [
+      "infrastructural elements",
+      "transportation elements",
+      "<road and roadside elements>",
+      "intersections"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Jail & Custody": {
+    "aatId": "300006049",
+    "aatLabel": "police stations",
+    "aatUri": "https://vocab.getty.edu/aat/300006049",
+    "hierarchy": [
+      "public buildings (governmental buildings)",
+      "<public buildings by function>",
+      "public safety buildings",
+      "police stations"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Junkyard & Bin": {
+    "aatId": "300000826",
+    "aatLabel": "junkyards",
+    "aatUri": "https://vocab.getty.edu/aat/300000826",
+    "hierarchy": [
+      "open spaces",
+      "<open spaces by function>",
+      "dumps (refuse areas)",
+      "junkyards"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Motel": {
+    "aatId": "300170888",
+    "aatLabel": "motels",
+    "aatUri": "https://vocab.getty.edu/aat/300170888",
+    "hierarchy": [
+      "<single built works by specific type>",
+      "<single built works by function>",
+      "public accommodations",
+      "motels"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Mountain & Cliff": {
+    "aatId": "300008795",
+    "aatLabel": "mountains (landforms)",
+    "aatUri": "https://vocab.getty.edu/aat/300008795",
+    "hierarchy": [
+      "landscapes (environments)",
+      "natural landscapes",
+      "landforms (terrestrial)",
+      "mountains (landforms)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Nursing & Hospice": {
+    "aatId": "300006709",
+    "aatLabel": "nursing homes",
+    "aatUri": "https://vocab.getty.edu/aat/300006709",
+    "hierarchy": [
+      "health and welfare buildings",
+      "health facilities",
+      "extended care facilities",
+      "nursing homes"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Ocean": {
+    "aatId": "300008687",
+    "aatLabel": "oceans (marine bodies of water)",
+    "aatUri": "https://vocab.getty.edu/aat/300008687",
+    "hierarchy": [
+      "bodies of water (natural)",
+      "marine bodies of water",
+      "<marine bodies of water by biome>",
+      "oceans (marine bodies of water)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Parking Lot": {
+    "aatId": "300007826",
+    "aatLabel": "parking lots",
+    "aatUri": "https://vocab.getty.edu/aat/300007826",
+    "hierarchy": [
+      "<open spaces by function>",
+      "transportation spaces",
+      "motor vehicle lots",
+      "parking lots"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Pier": {
+    "aatId": "300120779",
+    "aatLabel": "piers (marine landings)",
+    "aatUri": "https://vocab.getty.edu/aat/300120779",
+    "hierarchy": [
+      "<transportation structures by function>",
+      "water transportation structures",
+      "landings (marine structures)",
+      "piers (marine landings)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Place of Worship": {
+    "aatId": "300007466",
+    "aatLabel": "churches (buildings)",
+    "aatUri": "https://vocab.getty.edu/aat/300007466",
+    "hierarchy": [
+      "ceremonial structures",
+      "religious structures",
+      "religious buildings",
+      "churches (buildings)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Pool & Hot Tub": {
+    "aatId": "300007376",
+    "aatLabel": "swimming pools",
+    "aatUri": "https://vocab.getty.edu/aat/300007376",
+    "hierarchy": [
+      "<single built works by function>",
+      "recreation structures",
+      "water recreation structures",
+      "swimming pools"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Rail & Metro": {
+    "aatId": "300007780",
+    "aatLabel": "subway stations",
+    "aatUri": "https://vocab.getty.edu/aat/300007780",
+    "hierarchy": [
+      "transportation structures",
+      "transportation buildings",
+      "rail transportation buildings",
+      "subway stations"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Rehab & Recovery": {
+    "aatId": "300006713",
+    "aatLabel": "rehabilitation centers",
+    "aatUri": "https://vocab.getty.edu/aat/300006713",
+    "hierarchy": [
+      "health and welfare buildings",
+      "health facilities",
+      "extended care facilities",
+      "rehabilitation centers"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Residence": {
+    "aatId": "300005425",
+    "aatLabel": "dwellings",
+    "aatUri": "https://vocab.getty.edu/aat/300005425",
+    "hierarchy": [
+      "<single built works by specific type>",
+      "<single built works by function>",
+      "residential structures",
+      "dwellings"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "River": {
+    "aatId": "300008707",
+    "aatLabel": "rivers",
+    "aatUri": "https://vocab.getty.edu/aat/300008707",
+    "hierarchy": [
+      "bodies of freshwater",
+      "<bodies of freshwater by biome>",
+      "riverine bodies of water",
+      "rivers"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "School & Campus": {
+    "aatId": "300000333",
+    "aatLabel": "campuses",
+    "aatUri": "https://vocab.getty.edu/aat/300000333",
+    "hierarchy": [
+      "complexes (buildings and sites)",
+      "<complexes by function>",
+      "educational complexes",
+      "campuses"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Shelter & SRO": {
+    "aatId": "300312234",
+    "aatLabel": "boardinghouses",
+    "aatUri": "https://vocab.getty.edu/aat/300312234",
+    "hierarchy": [
+      "public accommodations",
+      "lodging facilities",
+      "lodging houses",
+      "boardinghouses"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Ship & Boat": {
+    "aatId": "300082981",
+    "aatLabel": "ships",
+    "aatUri": "https://vocab.getty.edu/aat/300082981",
+    "hierarchy": [
+      "vehicles (transportation)",
+      "watercraft",
+      "<watercraft by general type>",
+      "ships"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Sidewalk & Bench": {
+    "aatId": "300003893",
+    "aatLabel": "sidewalks",
+    "aatUri": "https://vocab.getty.edu/aat/300003893",
+    "hierarchy": [
+      "transportation elements",
+      "<road and roadside elements>",
+      "pedestrian facilities",
+      "sidewalks"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Store & Office": {
+    "aatId": "300005147",
+    "aatLabel": "commercial buildings",
+    "aatUri": "https://vocab.getty.edu/aat/300005147",
+    "hierarchy": [
+      "single built works (built environment)",
+      "<single built works by specific type>",
+      "<single built works by function>",
+      "commercial buildings"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Street": {
+    "aatId": "300008247",
+    "aatLabel": "streets",
+    "aatUri": "https://vocab.getty.edu/aat/300008247",
+    "hierarchy": [
+      "transportation spaces",
+      "roads",
+      "<roads by form>",
+      "streets"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Vacant Lot": {
+    "aatId": "300122264",
+    "aatLabel": "vacant lots",
+    "aatUri": "https://vocab.getty.edu/aat/300122264",
+    "hierarchy": [
+      "open spaces",
+      "<open spaces by location or context>",
+      "lots (land)",
+      "vacant lots"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Trees & Brush": {
+    "aatId": "300132407",
+    "aatLabel": "shrubs",
+    "aatUri": "https://vocab.getty.edu/aat/300132407",
+    "hierarchy": [
+      "Eukaryota (domain)",
+      "Plantae (kingdom)",
+      "woody plants",
+      "shrubs"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Vehicle & RV": {
+    "aatId": "300042934",
+    "aatLabel": "motor vehicles",
+    "aatUri": "https://vocab.getty.edu/aat/300042934",
+    "hierarchy": [
+      "<land vehicles by form>",
+      "freewheeled vehicles",
+      "<freewheeled vehicles by method of propulsion>",
+      "motor vehicles"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Warehouse & Shed": {
+    "aatId": "300007722",
+    "aatLabel": "warehouses",
+    "aatUri": "https://vocab.getty.edu/aat/300007722",
+    "hierarchy": [
+      "<single built works by specific type>",
+      "<single built works by function>",
+      "storage facilities",
+      "warehouses"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Yard & Patio": {
+    "aatId": "300004095",
+    "aatLabel": "courtyards (uncovered spaces)",
+    "aatUri": "https://vocab.getty.edu/aat/300004095",
+    "hierarchy": [
+      "rooms and spaces",
+      "<rooms and spaces by form>",
+      "uncovered spaces",
+      "courtyards (uncovered spaces)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Attic": {
+    "aatId": "300004076",
+    "aatLabel": "attics (interior spaces)",
+    "aatUri": "https://vocab.getty.edu/aat/300004076",
+    "hierarchy": [
+      "rooms and spaces",
+      "<rooms and spaces by location or context>",
+      "interior spaces (spaces by location)",
+      "attics (interior spaces)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Racetrack": {
+    "aatId": "300000593",
+    "aatLabel": "racetracks (complexes)",
+    "aatUri": "https://vocab.getty.edu/aat/300000593",
+    "hierarchy": [
+      "<complexes by function>",
+      "recreation areas",
+      "sports complexes (building complex)",
+      "racetracks (complexes)"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Campground": {
+    "aatId": "300008168",
+    "aatLabel": "campgrounds",
+    "aatUri": "https://vocab.getty.edu/aat/300008168",
+    "hierarchy": [
+      "complexes (buildings and sites)",
+      "<complexes by function>",
+      "recreation areas",
+      "campgrounds"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Shipping Container": {
+    "aatId": "300390974",
+    "aatLabel": "intermodal containers",
+    "aatUri": "https://vocab.getty.edu/aat/300390974",
+    "hierarchy": [
+      "Containers (hierarchy name)",
+      "containers (receptacles)",
+      "<containers by form>",
+      "intermodal containers"
+    ],
+    "scopeNote": null,
+    "status": "verified"
+  },
+  "Hyperbaric Chamber": {
+    "aatId": "300004536",
+    "aatLabel": "health facility spaces",
+    "aatUri": "https://vocab.getty.edu/aat/300004536",
+    "hierarchy": [
+      "built work divisions",
+      "rooms and spaces",
+      "<rooms and spaces by building type>",
+      "health facility spaces"
+    ],
+    "scopeNote": "Broad match: Getty AAT has no exact concept for 'hyperbaric chamber'; mapped to parent concept 'health facility spaces'.",
+    "status": "verified"
+  },
+  "Park": {
+    "aatId": "300417706",
+    "aatLabel": "public parks",
+    "aatUri": "https://vocab.getty.edu/aat/300417706",
+    "hierarchy": [
+      "<open spaces by function>",
+      "parks (public recreation areas)",
+      "<parks by ownership or administration>",
+      "public parks"
+    ],
+    "scopeNote": null,
+    "matchType": "broadMatch",
+    "note": "Public parks, playgrounds, picnic areas, and recreation grounds. Shooting ranges, golf courses, amusement parks, gyms, community centers, and mobile home parks are split into dedicated types.",
+    "status": "verified"
+  },
+  "Trail & Bike Path": {
+    "aatId": "300008321",
+    "aatLabel": "paths",
+    "aatUri": "https://vocab.getty.edu/aat/300008321",
+    "hierarchy": [
+      "open spaces",
+      "<open spaces by function>",
+      "walkways",
+      "paths"
+    ],
+    "scopeNote": null,
+    "matchType": "broadMatch",
+    "note": "Hiking trails, dirt paths, walkways, and bike paths. Trailer entries that previously collided with 'TRAIL' are now in Mobile Home or Vehicle & RV.",
+    "status": "verified"
+  },
+  "Shooting Range": {
+    "aatId": "300000619",
+    "aatLabel": "shooting ranges",
+    "aatUri": "https://vocab.getty.edu/aat/300000619",
+    "hierarchy": [
+      "complexes (buildings and sites)",
+      "<complexes by function>",
+      "ranges (complexes)",
+      "shooting ranges"
+    ],
+    "scopeNote": null,
+    "matchType": "exactMatch",
+    "note": "Firearm shooting ranges separated from Park.",
+    "status": "verified"
+  },
+  "Golf Course": {
+    "aatId": "300000586",
+    "aatLabel": "golf courses",
+    "aatUri": "https://vocab.getty.edu/aat/300000586",
+    "hierarchy": [
+      "open spaces",
+      "<open spaces by function>",
+      "<sports and recreation spaces>",
+      "golf courses"
+    ],
+    "scopeNote": null,
+    "matchType": "exactMatch",
+    "note": "Golf courses and golf fields separated from Park and Field & Desert.",
+    "status": "verified"
+  },
+  "Amusement Park": {
+    "aatId": "300000512",
+    "aatLabel": "amusement parks",
+    "aatUri": "https://vocab.getty.edu/aat/300000512",
+    "hierarchy": [
+      "complexes (buildings and sites)",
+      "<complexes by function>",
+      "recreation areas",
+      "amusement parks"
+    ],
+    "scopeNote": null,
+    "matchType": "exactMatch",
+    "note": "Amusement parks separated from Park and cultural venues.",
+    "status": "verified"
+  },
+  "Gym & Sports": {
+    "aatId": "300192108",
+    "aatLabel": "fitness centers",
+    "aatUri": "https://vocab.getty.edu/aat/300192108",
+    "hierarchy": [
+      "institutional buildings",
+      "health and welfare buildings",
+      "health facilities",
+      "fitness centers"
+    ],
+    "scopeNote": null,
+    "matchType": "broadMatch",
+    "note": "Gyms, fitness clubs (rescued from Bar / Restaurant), YMCA, sports centers, and soccer fields.",
+    "status": "verified"
+  },
+  "Civic Building": {
+    "aatId": "300005969",
+    "aatLabel": "courthouses",
+    "aatUri": "https://vocab.getty.edu/aat/300005969",
+    "hierarchy": [
+      "public buildings (governmental buildings)",
+      "<public buildings by function>",
+      "judicial buildings",
+      "courthouses"
+    ],
+    "scopeNote": null,
+    "matchType": "broadMatch",
+    "note": "Government facilities, courthouses, city halls, lifeguard headquarters, NGOs, and community centers (aat:300005120).",
+    "status": "verified"
+  },
+  "Mobile Home": {
+    "aatId": "300005686",
+    "aatLabel": "mobile homes",
+    "aatUri": "https://vocab.getty.edu/aat/300005686",
+    "hierarchy": [
+      "dwellings",
+      "houses",
+      "<houses by form>",
+      "mobile homes"
+    ],
+    "scopeNote": null,
+    "matchType": "exactMatch",
+    "note": "Stationary mobile homes, trailers, and trailer/motorhome parks (rescued from Trail / Unpaved Path collision and separated from drivable RVs).",
+    "status": "verified"
+  },
+  "Aircraft": {
+    "aatId": "300212527",
+    "aatLabel": "aircraft",
+    "aatUri": "https://vocab.getty.edu/aat/300212527",
+    "hierarchy": [
+      "Transportation Vehicles (hierarchy name)",
+      "vehicles (transportation)",
+      "air and space transportation vehicles",
+      "aircraft"
+    ],
+    "scopeNote": null,
+    "matchType": "exactMatch",
+    "note": "Airplanes, helicopters, and in-flight entries separated from ground Airport records.",
+    "status": "verified"
+  },
+  "Airport": {
+    "aatId": "300000681",
+    "aatLabel": "airports",
+    "aatUri": "https://vocab.getty.edu/aat/300000681",
+    "hierarchy": [
+      "<complexes by function>",
+      "transportation complexes",
+      "air transportation complexes",
+      "airports"
+    ],
+    "scopeNote": null,
+    "matchType": "exactMatch",
+    "note": "Airports, LAX terminals, flight gates, airlines, and cargo off-loading sites.",
+    "status": "verified"
+  },
+  "Cemetery": {
+    "aatId": "300266755",
+    "aatLabel": "cemeteries",
+    "aatUri": "https://vocab.getty.edu/aat/300266755",
+    "hierarchy": [
+      "Built Complexes and Districts (hierarchy name)",
+      "complexes (buildings and sites)",
+      "<complexes by function>",
+      "cemeteries"
+    ],
+    "scopeNote": null,
+    "matchType": "exactMatch",
+    "note": "Burial grounds separated from Morgue & Funeral.",
+    "status": "verified"
+  },
+  "Morgue & Funeral": {
+    "aatId": "300005878",
+    "aatLabel": "morgues",
+    "aatUri": "https://vocab.getty.edu/aat/300005878",
+    "hierarchy": [
+      "funerary structures",
+      "funerary buildings",
+      "funerary preparatory buildings",
+      "morgues"
+    ],
+    "scopeNote": null,
+    "matchType": "broadMatch",
+    "note": "Medical examiner offices, forensic science centers, and funeral homes (aat:300005879).",
+    "status": "verified"
+  },
+  "Library": {
+    "aatId": "300006824",
+    "aatLabel": "libraries (buildings)",
+    "aatUri": "https://vocab.getty.edu/aat/300006824",
+    "hierarchy": [
+      "<single built works by specific type>",
+      "<single built works by function>",
+      "information handling facilities",
+      "libraries (buildings)"
+    ],
+    "scopeNote": null,
+    "matchType": "exactMatch",
+    "note": "Public libraries separated from Cultural Venue.",
+    "status": "verified"
+  },
+  "Cultural Venue": {
+    "aatId": "300075881",
+    "aatLabel": "assembly spaces",
+    "aatUri": "https://vocab.getty.edu/aat/300075881",
+    "hierarchy": [
+      "built work divisions",
+      "rooms and spaces",
+      "<rooms and spaces by function>",
+      "assembly spaces"
+    ],
+    "scopeNote": null,
+    "matchType": "broadMatch",
+    "note": "Museums, historic sites, movie theaters, banquet halls, convention centers, casinos, and public venues.",
+    "status": "verified"
+  },
+  "Basement": {
+    "aatId": "300004757",
+    "aatLabel": "basements",
+    "aatUri": "https://vocab.getty.edu/aat/300004757",
+    "hierarchy": [
+      "<components by specific context>",
+      "built work divisions",
+      "stories (building divisions)",
+      "basements"
+    ],
+    "scopeNote": null,
+    "matchType": "exactMatch",
+    "note": "Residential basements separated from Cabin & Barn.",
+    "status": "verified"
+  },
+  "Cabin & Barn": {
+    "aatId": "300008001",
+    "aatLabel": "outbuildings",
+    "aatUri": "https://vocab.getty.edu/aat/300008001",
+    "hierarchy": [
+      "single built works (built environment)",
+      "<single built works by specific type>",
+      "<single built works by location or context>",
+      "outbuildings"
+    ],
+    "scopeNote": null,
+    "matchType": "broadMatch",
+    "note": "Standalone rural or accessory residential structures: backhouses, cabins, ranches, barns, stables, and ADUs.",
+    "status": "verified"
+  },
+  "Restroom & Bath": {
+    "aatId": "300004197",
+    "aatLabel": "bathrooms",
+    "aatUri": "https://vocab.getty.edu/aat/300004197",
+    "hierarchy": [
+      "rooms and spaces",
+      "<rooms and spaces by function>",
+      "<spaces for bath, dressing and sanitary uses>",
+      "bathrooms"
+    ],
+    "scopeNote": null,
+    "matchType": "broadMatch",
+    "note": "Bathrooms, public restrooms, portable toilets/showers, saunas, and indoor bathtub entries moved out of Pool & Hot Tub.",
+    "status": "verified"
+  }
+}

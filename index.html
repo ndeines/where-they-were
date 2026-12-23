@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where They Were — Los Angeles County</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe7d6' stroke='%231f2023' stroke-width='3'/%3E%3Crect x='6' y='12' width='20' height='14' fill='%237e96a8' stroke='%231f2023' stroke-width='2'/%3E%3Cpolygon points='4,13 16,5 28,13' fill='%23c87b64' stroke='%231f2023' stroke-width='2'/%3E%3Crect x='13' y='18' width='6' height='8' fill='%23d8b36a' stroke='%231f2023' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <meta name="description" content="Where They Were — a quiet explorer for the places where people died across the Los Angeles County Medical Examiner public archive." />
+  <!-- Google Analytics 4: paste your Measurement ID (e.g. G-XXXXXXXXXX) into content="" to enable anonymous usage monitoring -->
+  <meta name="ga-measurement-id" content="" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <!-- Two-Zone Editorial Masthead -->
+    <header class="masthead">
+      <div class="masthead-brand">
+        <h1 class="comic-title">
+          <button type="button" class="brand-btn" id="homeBrandBtn">where they were<span class="sr-only"> — return to explorer</span></button>
+        </h1>
+        <span class="masthead-meta" id="metaSubLine">LA County &middot; 182,857 deaths brought to the Medical Examiner (1941&ndash;2026)</span>
+      </div>
+
+      <nav class="masthead-toolbar" aria-label="Primary controls">
+        <div class="toolbar-explore">
+          <button type="button" class="stamp-btn mobile-sites-btn" id="mobileSitesToggle" aria-expanded="false" aria-controls="sitesDrawer">
+            <span class="stamp-label">Places &#9662;</span>
+          </button>
+          <button type="button" class="stamp-btn stamp-rare" id="randomRareBtn" title="Visit an uncommon place (shortcut: R)">
+            <span class="stamp-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1.2L8.4 5.6L12.8 7L8.4 8.4L7 12.8L5.6 8.4L1.2 7L5.6 5.6Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="#e4c786"/>
+                <circle cx="7" cy="7" r="1.25" fill="#944c37"/>
+              </svg>
+            </span>
+            <span class="stamp-label">Somewhere rare</span>
+          </button>
+        </div>
+
+        <span class="toolbar-divider" aria-hidden="true"></span>
+
+        <div class="toolbar-utility">
+          <button type="button" class="nav-link" id="optionsToggleBtn" aria-expanded="false" aria-controls="optionsShelf" title="Open taxonomy, era, zone, sort, and scene controls">
+            Filters<span class="filter-dot" id="filtersActiveDot" hidden aria-label="filters active"></span> <span class="nav-caret" aria-hidden="true">&#9662;</span>
+          </button>
+          <div class="csv-menu-wrap">
+            <button type="button" class="nav-link" id="exportCsvBtn" aria-haspopup="true" aria-expanded="false" aria-controls="csvMenu" aria-label="Download CSV" title="Choose CSV export scope and see file size">
+              CSV <span class="nav-caret" aria-hidden="true">&#9662;</span>
+            </button>
+            <div class="csv-menu" id="csvMenu" role="menu" aria-label="CSV export options" hidden>
+              <button type="button" class="csv-menu-item" role="menuitem" id="exportSiteCsvBtn">
+                <span class="csv-item-title">This place</span>
+                <span class="csv-item-meta" id="exportSiteMeta">&mdash;</span>
+              </button>
+              <button type="button" class="csv-menu-item" role="menuitem" id="exportFilteredCsvBtn">
+                <span class="csv-item-title">Filtered view</span>
+                <span class="csv-item-meta" id="exportFilteredMeta">&mdash;</span>
+              </button>
+              <button type="button" class="csv-menu-item" role="menuitem" id="exportFullCsvBtn">
+                <span class="csv-item-title">Full archive</span>
+                <span class="csv-item-meta" id="exportFullMeta">182,857 rows &middot; ~46 MB</span>
+              </button>
+            </div>
+          </div>
+          <button type="button" class="nav-link" id="aboutToggleBtn" aria-expanded="false" aria-controls="aboutPage">
+            About
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Collapsible Subcutaneous Controls Shelf (Hidden by Default) -->
+    <section class="options-shelf" id="optionsShelf" hidden aria-label="Dataset and filter controls">
+      <div class="shelf-inner">
+        <div class="shelf-group">
+          <span class="shelf-label">Taxonomy</span>
+          <div class="seg-underline" role="group" aria-label="Taxonomy view">
+            <button type="button" class="u-btn active" id="modeCanonicalBtn" data-mode="canonical">Grouped (73)</button>
+            <button type="button" class="u-btn" id="modeRawBtn" data-mode="raw">Raw Entries (1,755)</button>
+          </div>
+        </div>
+
+        <div class="shelf-group">
+          <span class="shelf-label">Era</span>
+          <div class="seg-underline" role="group" aria-label="Sample era">
+            <button type="button" class="u-btn active" data-cohort="all">All</button>
+            <button type="button" class="u-btn" data-cohort="2020s">2020&ndash;26</button>
+            <button type="button" class="u-btn" data-cohort="2010s">2010&ndash;19</button>
+            <button type="button" class="u-btn" data-cohort="pre2010">Pre-2010</button>
+          </div>
+        </div>
+
+        <div class="shelf-group">
+          <label class="shelf-label" for="zoneFilter">Zone</label>
+          <select id="zoneFilter" class="cw-select">
+            <option value="all">All zones</option>
+          </select>
+        </div>
+
+        <div class="shelf-group">
+          <label class="shelf-label" for="sortSelect">Sort</label>
+          <select id="sortSelect" class="cw-select">
+            <option value="count_desc">Most common</option>
+            <option value="count_asc">Rarest first</option>
+            <option value="age_asc">Youngest median</option>
+            <option value="age_desc">Oldest median</option>
+            <option value="alpha">A &ndash; Z</option>
+          </select>
+        </div>
+
+        <div class="shelf-group">
+          <span class="shelf-label">Rarity tier</span>
+          <div class="seg-underline" role="group" aria-label="Rarity tier filter">
+            <button type="button" class="u-btn active" data-tier="all">All</button>
+            <button type="button" class="u-btn" data-tier="anomaly">1&ndash;2</button>
+            <button type="button" class="u-btn" data-tier="rare">&le;15</button>
+            <button type="button" class="u-btn" data-tier="common">100+</button>
+          </div>
+        </div>
+
+        <div class="shelf-group">
+          <span class="shelf-label">Scene light</span>
+          <div class="seg-underline" role="group" aria-label="Street scene time of day">
+            <button type="button" class="u-btn active" data-scene="auto">Auto</button>
+            <button type="button" class="u-btn" data-scene="morning">Morning</button>
+            <button type="button" class="u-btn" data-scene="afternoon">Afternoon</button>
+            <button type="button" class="u-btn" data-scene="dusk">Dusk</button>
+            <button type="button" class="u-btn" data-scene="night">Night</button>
+          </div>
+        </div>
+      </div>
+      <div class="shelf-footnote" id="shelfFootnote">
+        Source: <a href="https://me.lacounty.gov/case-search/" target="_blank" rel="noopener">LA County Medical Examiner</a> &middot;
+        Names removed before publishing &middot; Inspect original wording under <em>Raw Entries</em> or <em>Records</em>.
+      </div>
+    </section>
+
+    <!-- Calm Two-Column Monograph Layout -->
+    <main class="layout" id="explorerMain">
+      <!-- Global LA Street Stage Banner (spans both columns, reacts to local time of day) -->
+      <figure class="vignette-frame global-vignette" aria-label="Los Angeles street scene">
+        <img
+          id="heroBannerImg"
+          class="vignette-img"
+          src="assets/banner_dusk.jpg"
+          alt="Quiet Los Angeles street corner with empty bench and streetlamp"
+        />
+        <img
+          id="heroBannerFade"
+          class="vignette-img vignette-fade"
+          src="assets/banner_dusk.jpg"
+          alt=""
+          aria-hidden="true"
+        />
+      </figure>
+
+      <!-- Quiet Dynamic Observations Strip (Marginalia computed live from active archive) -->
+      <aside class="obs-strip" id="obsStrip" aria-label="Archive observations">
+        <div class="obs-lead">
+          <span class="obs-index" id="obsIndex">01 / 30</span>
+          <p class="obs-text" id="obsText">Loading observations&hellip;</p>
+        </div>
+        <div class="obs-controls" role="group" aria-label="Observation controls">
+          <button type="button" class="obs-jump" id="obsJumpBtn" hidden>Inspect &rarr;</button>
+          <button type="button" class="obs-icon-btn" id="obsPrevBtn" aria-label="Previous observation" title="Previous observation">&larr;</button>
+          <button type="button" class="obs-icon-btn" id="obsPauseBtn" aria-pressed="false" aria-label="Pause rotating observations" title="Pause rotation"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><line x1="3.2" y1="1.8" x2="3.2" y2="8.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/><line x1="6.8" y1="1.8" x2="6.8" y2="8.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></button>
+          <button type="button" class="obs-icon-btn" id="obsNextBtn" aria-label="Next observation" title="Next observation">&rarr;</button>
+        </div>
+      </aside>
+
+      <!-- Left Rail: Quiet Location Index -->
+      <aside class="index-rail" id="sitesDrawer" aria-label="Locations of death">
+        <div class="rail-controls">
+          <input
+            type="text"
+            id="locationSearch"
+            class="cw-search"
+            placeholder="Search places&hellip;"
+            aria-label="Search locations"
+            autocomplete="off"
+          />
+          <div class="rail-tabs" role="group" aria-label="Quick rarity toggle">
+            <button type="button" class="rail-tab active" id="railAllBtn">All <span id="railAllCount"></span></button>
+            <button type="button" class="rail-tab" id="railRareBtn">Rare &le;15 <span id="railRareCount"></span></button>
+          </div>
+          <div class="rail-raw-notice" id="railRawNotice" hidden>
+            <span>Raw wording mode</span>
+            <button type="button" class="link-btn" id="railBackGroupedBtn">Back to 73 places</button>
+          </div>
+        </div>
+
+        <div class="location-list" id="locationList" role="listbox" aria-label="Locations"></div>
+
+        <div class="rail-foot" id="railFoot"><span class="hint-desktop">Use &uarr;/&darr; or R for somewhere rare</span><span class="hint-touch">Tap any place to explore</span></div>
+      </aside>
+
+      <!-- Main Reading Flow -->
+      <section class="story-column" aria-label="Selected location story">
+        <!-- Plain Editorial Header + One-Sentence Summary -->
+        <header class="site-header">
+          <div class="site-eyebrow">
+            <span id="heroEyebrow">Rank #3 of 73 &middot; Street &amp; Transit</span>
+          </div>
+
+          <div class="site-title-row">
+            <h2 class="site-title" id="heroTitle">Loading&hellip;</h2>
+            <div class="site-arrows" role="group" aria-label="Step between places">
+              <button type="button" class="arrow-btn" id="prevLocBtn" aria-label="Previous place" title="Previous place">&larr;</button>
+              <button type="button" class="arrow-btn" id="nextLocBtn" aria-label="Next place" title="Next place">&rarr;</button>
+            </div>
+          </div>
+
+          <p class="site-sentence" id="heroSentence"></p>
+        </header>
+
+        <!-- Quiet Underline Tabs (Progressive Disclosure) -->
+        <nav class="detail-tabs" role="tablist" aria-label="Data views">
+          <button type="button" class="d-tab active" role="tab" id="tab-overview" aria-selected="true" aria-controls="pane-overview" tabindex="0" data-tab="overview">Age profile</button>
+          <button type="button" class="d-tab" role="tab" id="tab-rarity" aria-selected="false" aria-controls="pane-rarity" tabindex="-1" data-tab="rarity">Rarity &amp; time</button>
+          <button type="button" class="d-tab" role="tab" id="tab-records" aria-selected="false" aria-controls="pane-records" tabindex="-1" data-tab="records">Records</button>
+        </nav>
+
+        <!-- Tab 1: Overview (Serene default!) -->
+        <div class="tab-pane active" id="pane-overview" role="tabpanel" aria-labelledby="tab-overview">
+          <div class="chart-head">
+            <span class="chart-caption">Age at death compared with the LA County baseline</span>
+            <div class="tiny-toggle" role="group" aria-label="Age axis unit">
+              <button type="button" id="agePctBtn" class="active" aria-pressed="true" data-agemode="pct">%</button>
+              <button type="button" id="ageCountBtn" aria-pressed="false" data-agemode="count">Count</button>
+            </div>
+          </div>
+
+          <div class="svg-wrap chart-wide" id="ageChart"></div>
+          <div class="mobile-swipe-hint">Swipe horizontally to inspect all ages &rarr;</div>
+
+          <div class="legend-quiet">
+            <span><i class="sw sw-terra"></i><em id="ageLegendActive">Selected place</em></span>
+            <span><i class="sw-dash"></i><em id="ageLegendBaseline">County baseline</em></span>
+            <span class="legend-right" id="ageKnownMeta">&mdash;</span>
+          </div>
+
+          <dl class="quiet-facts">
+            <div>
+              <dt>Middle half (<abbr class="quiet-abbr" title="Interquartile range — half of the people here died within this age span">IQR</abbr>)</dt>
+              <dd id="factIqr">&mdash;</dd>
+            </div>
+            <div>
+              <dt>Full age span</dt>
+              <dd id="factRange">&mdash;</dd>
+            </div>
+            <div>
+              <dt>Rarity</dt>
+              <dd id="factRarity">&mdash;</dd>
+            </div>
+            <div>
+              <dt>Peak month</dt>
+              <dd id="factPeakMonth">&mdash;</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Tab 2: Rarity & Time -->
+        <div class="tab-pane" id="pane-rarity" role="tabpanel" aria-labelledby="tab-rarity" hidden>
+          <div class="sub-section">
+            <div class="chart-head">
+              <span class="chart-caption" id="spectrumCaption">Where this place sits across all locations &mdash; select any dot to visit it</span>
+              <div class="tiny-toggle" role="group" aria-label="Spectrum view">
+                <button type="button" id="specAgeFreqBtn" class="active" aria-pressed="true" data-spec="age_freq">Age vs. total</button>
+                <button type="button" id="specZipfBtn" aria-pressed="false" data-spec="zipf">Rank curve</button>
+                <button type="button" id="specRareBtn" aria-pressed="false" data-spec="rare">Rare &le;15</button>
+              </div>
+            </div>
+            <div class="svg-wrap chart-wide" id="spectrumChart"></div>
+            <div class="mobile-swipe-hint">Swipe horizontally &rarr;</div>
+          </div>
+
+          <div class="sub-section time-full">
+            <div class="chart-head">
+              <span class="chart-caption" id="timePanelCaption">Deaths by month</span>
+              <div class="tiny-toggle" role="group" aria-label="Temporal view">
+                <button type="button" id="timeMonthBtn" class="active" aria-pressed="true" data-time="month">Months</button>
+                <button type="button" id="timeYearBtn" aria-pressed="false" data-time="year">Years</button>
+              </div>
+            </div>
+            <div class="cal-grid" id="calendarGrid"></div>
+            <div class="cal-key" id="calendarKey" aria-label="How to read the deaths by month heatmap">
+              <span class="cal-key-lead">
+                <span class="cal-key-ramp" aria-hidden="true">
+                  <i style="background:#f7f2e7"></i>
+                  <i style="background:#f0dfd7"></i>
+                  <i style="background:#e3b8aa"></i>
+                  <i style="background:#c87b64"></i>
+                  <i style="background:#a65b45"></i>
+                </span>
+                <span>Lowest &rarr; peak month</span>
+              </span>
+              <span class="cal-key-note">Scaled to this place&rsquo;s own monthly range &middot; darker indicates more recorded deaths; <span class="hint-desktop">hover or focus</span><span class="hint-touch">tap</span> any month for share</span>
+            </div>
+            <div class="svg-wrap" id="yearChart" hidden></div>
+            <div class="muted-small" id="timePeakMeta" style="margin-top:6px;">&mdash;</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Raw Investigator Strings & Anonymized Case Log -->
+        <div class="tab-pane" id="pane-records" role="tabpanel" aria-labelledby="tab-records" hidden>
+          <div class="sub-section">
+            <div class="chart-head">
+              <span class="chart-caption">Unedited investigator wording grouped into this place</span>
+              <span class="muted-small" id="rawVariantsMeta">&mdash;</span>
+            </div>
+            <div class="raw-cloud" id="rawVariantsCloud"></div>
+          </div>
+
+          <div class="chart-head records-head" style="margin-top:14px;">
+            <span class="chart-caption">Case records &mdash; click any Case # for full details on me.lacounty.gov</span>
+            <div class="records-tools">
+              <label class="sr-only" for="recordsEraSelect">Filter or sort case records by year</label>
+              <select id="recordsEraSelect" class="cw-select cw-select-compact">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="2020s">2020&ndash;26</option>
+                <option value="2010s">2010&ndash;19</option>
+                <option value="2000s">2000&ndash;09</option>
+                <option value="pre2000">Pre-2000</option>
+              </select>
+              <span class="muted-small" id="recordsTableMeta">&mdash;</span>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="cw-table" aria-label="Case records for selected location">
+              <caption class="sr-only">Case records for selected location (up to 50 shown)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Case #</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Age</th>
+                  <th scope="col">Raw entry</th>
+                </tr>
+              </thead>
+              <tbody id="caseTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Dedicated About Page View (Opened from Header "About" Link) -->
+    <section class="about-page" id="aboutPage" aria-label="About Where They Were" hidden>
+      <div class="about-page-head">
+        <button type="button" class="nav-link about-back-btn" id="aboutBackTopBtn">&larr; Back to explorer</button>
+      </div>
+        <article class="about-article">
+          <section class="about-section">
+            <h2 class="about-heading">About this archive</h2>
+            <p>
+              <strong>Where They Were</strong> is a quiet place to look at a single detail inside a vast civic record: the setting in which someone&rsquo;s life ended.
+              It holds <strong>182,857 anonymized public records (1941&ndash;2026)</strong> drawn from the
+              <a href="https://me.lacounty.gov/case-search/" target="_blank" rel="noopener">Los Angeles County Department of Medical Examiner</a>
+              (185,445 archived rows minus 2,588 blank or unresolvable entries; see <em>What this archive leaves out</em> below).
+            </p>
+            <p>
+              Most public mortality pages count causes or map homicides. This one lingers on geography&mdash;bedrooms, hospitals, curbs, motels,
+              and also the rare corners of a sprawling city that appear only a handful of times: a hyperbaric chamber, a cargo container, a shooting range,
+              a pier, an attic. Every person here is reduced by the public record to a number, a month, an age, and a few typed words describing a room or a stretch of asphalt.
+              Keeping those places visible is a small way of paying attention.
+            </p>
+            <p>
+              Everything runs quietly in your browser from one compressed file&mdash;no account required. If analytics is enabled by the host,
+              it records only anonymous, aggregate usage counts (never names, case numbers, or search queries).
+            </p>
+          </section>
+
+          <section class="about-section">
+            <h2 class="about-heading">What this archive leaves out</h2>
+            <p class="about-lead">
+              A medical examiner&rsquo;s ledger is a partial portrait of a city&mdash;never the whole of it. Keep these silences and editorial choices in mind as you read:
+            </p>
+            <ul class="about-list">
+              <li>
+                <strong>Blank &amp; unresolvable places (2,588 omitted):</strong> This explorer and its CSV download omit
+                <strong>1,676 blank entries</strong> and <strong>912 vague or unresolvable ones</strong>&mdash;including 873 labeled only
+                <code>general</code>, words like <code>Outside</code>, <code>Other</code>, <code>Unknown</code>, <code>SAME AS POI</code>,
+                and <code>Facility</code>, plus 10 literal street-number addresses redacted for privacy. Leaving them out brings the 185,445-row archive
+                to <strong>182,857 records</strong>, so every listed place points to a real, recognizable setting.
+              </li>
+              <li>
+                <strong>A jurisdictional slice (~15&ndash;20% of county deaths):</strong> The Medical Examiner only investigates deaths that are
+                sudden, unexpected, violent, accidental, unattended, or in custody. Expected deaths in hospitals, nursing homes, or hospice under a
+                doctor&rsquo;s care largely live elsewhere. In 2021, for instance, LA County recorded 83,300 total deaths; the office was notified of
+                23,406 and took jurisdiction of 12,698 (about 15%). Because of that, the people in these files skew noticeably younger than the county as a whole.
+              </li>
+              <li>
+                <strong>Missing unhoused neighbors:</strong> Reporting by
+                <a href="https://laist.com/brief/shooting-deaths-of-unhoused-people" target="_blank" rel="noopener">LAist and The LA Local (2026)</a>
+                notes that the Medical Examiner estimates roughly <strong>20% of deaths among unhoused Angelenos</strong> are never reported to the office.
+                Short phrases like <code>STREET</code>, <code>SIDEWALK</code>, or <code>VEHICLE</code> also never tell you whether someone had a home nearby.
+              </li>
+              <li>
+                <strong>Thin early decades (1941&ndash;1999):</strong> Although the oldest entries reach back to 1941, the online archive only becomes dense
+                after 2000. The <em>Years</em> chart in <em>Rarity &amp; time</em> focuses on 2000&ndash;2026 so modern patterns remain readable, and flags
+                any earlier records omitted from that chart.
+              </li>
+              <li>
+                <strong>Gathering typed shorthand into 73 places:</strong> Across eight decades, investigators typed
+                <strong>1,755 different descriptions</strong>&mdash;including six-character legacy truncations (<code>FREEBA</code>, <code>BUSSTO</code>, <code>AQUEDU</code>),
+                hospital abbreviations, and typos (<code>Hopsital</code>, <code>Steet</code>, <code>Trailp</code>). Deterministic rules gather those strings into
+                <strong>73 plain place names</strong>, verified internally against Getty&rsquo;s CC0 Art &amp; Architecture Thesaurus (see the collapsible reference below).
+                Following a taxonomy audit, broad catch-alls were split apart: separating <em>Shooting Range</em>, <em>Golf Course</em>, <em>Amusement Park</em>, and
+                <em>Gym &amp; Sports</em> from <em>Park</em>; separating <em>Mobile Home</em> from <em>Trail &amp; Bike Path</em> and <em>Vehicle &amp; RV</em>;
+                and distinguishing <em>Aircraft</em> from <em>Airport</em>, <em>Cemetery</em> from <em>Morgue &amp; Funeral</em>, <em>Library</em> from
+                <em>Cultural Venue</em>, and <em>Basement</em> from <em>Cabin &amp; Barn</em>. Later audits re-homed edge cases such as
+                <code>PACIFIC HOSP OF THE VALLEY</code>, <code>OCEAN PIER</code>, <code>USC Wrigley Institute</code>, and civic, fire, and police stations.
+                Every unedited phrase stays inspectable under <em>Records</em> and <em>Raw Entries</em>.
+              </li>
+              <li>
+                <strong>Why manner, cause, gender &amp; race are left out:</strong> The county&rsquo;s bulk search index only provides case number, date, age,
+                and place. Manner, cause of death (<code>Cause A</code>), gender, and race sit behind 182,857 separate per-case page requests. Rather than showing
+                a partial patchwork or hammering county servers, those fields are omitted here and in the CSV so every column shown is complete. Click any
+                <code>Case #</code> in <em>Records</em> to read the full official entry on <code>me.lacounty.gov</code>.
+              </li>
+              <li>
+                <strong>Privacy &amp; restraint:</strong> Names (<code>NameFirst</code>, <code>NameLast</code>) are removed before publishing and never stored
+                in CSV, JSON, or HTML. Ten literal street addresses that surfaced in the raw field were redacted to <code>[Street address redacted]</code> and
+                excluded. Case numbers link out only to the county&rsquo;s existing public record.
+              </li>
+            </ul>
+          </section>
+
+          <section class="about-section">
+            <h2 class="about-heading">How this was made</h2>
+            <p>
+              <strong>Where They Were</strong> grew slowly through a conversation between human judgment and <strong>Google Antigravity</strong>,
+              an AI coding assistant&mdash;shaped round by round through editorial review, archival checks, and quiet pruning:
+            </p>
+            <dl class="about-process">
+              <div>
+                <dt>Human direction</dt>
+                <dd>
+                  Chose the simple question at the center of the piece&mdash;where people were when they died&mdash;selected the
+                  <strong>Getty Art &amp; Architecture Thesaurus (AAT)</strong> to guide place normalization, chose the
+                  <strong>Chris Ware&ndash;inspired</strong> comic monograph style from three design sketches (alongside Edward Gorey and Japanese woodblock alternatives),
+                  pushed repeatedly to quiet down the page and humanize the writing, asked for a street scene that shifts with the reader&rsquo;s own clock,
+                  expanded from an initial sample to all 182,857 specified records, requested a single-click CSV download, commissioned rounds of independent
+                  reader reviews and taxonomy audits, stripped out partial fields and main-screen jargon, and renamed the work <em>where they were</em>.
+                  When Antigravity advised stopping at the bulk search index rather than collecting other interesting, available details that would tax
+                  Los Angeles County&rsquo;s public web servers, the creator wisely chose to follow that recommendation&mdash;valuing civic restraint over completeness.
+                </dd>
+              </div>
+              <div>
+                <dt>Role of Antigravity</dt>
+                <dd>
+                  Located the public index behind <code>me.lacounty.gov/case-search/</code>, gathered the records page by page while removing names immediately,
+                  and recommended querying the county&rsquo;s archive responsibly&mdash;leaving other interesting, available fields (such as individual cause-of-death,
+                  manner, investigator, and coroner records) uncollected because pulling them across ~185,000 separate case pages would place an unfair load on
+                  county resources. Also built and checked the grouping rules (catching early mix-ups like <code>99 Ranch Market</code> landing under <code>Ranch</code>,
+                  <code>Funeral Home</code> under <code>Home</code>, <code>TRAILER</code> under <code>Trail</code>, <code>PACIFIC HOSP OF THE VALLEY</code>
+                  under <code>Ocean</code>, and <code>Encampment</code> under <code>Custodial &amp; Shelter</code>), verified all 73 place categories against
+                  Getty&rsquo;s public thesaurus, illustrated the four time-of-day Los Angeles street scenes and 73 hairline icons, built the browser-only app
+                  and downloadable CSV, and ran rounds of fresh reader reviews to catch visual, wording, and accessibility rough edges.
+                </dd>
+              </div>
+            </dl>
+            <details class="about-aat-details" id="aboutAatDetails">
+              <summary class="about-aat-summary">Getty AAT controlled-vocabulary mapping (73 / 73 verified)</summary>
+              <p class="about-note" style="margin:10px 0 8px;">
+                These CC0 mappings stay tucked inside <em>About</em> and the CSV export (<code>aat_id</code>, <code>aat_label</code>, <code>aat_hierarchy</code>)
+                to keep the main explorer quiet while preserving full archival traceability.
+              </p>
+              <div class="table-scroll about-aat-scroll">
+                <table class="cw-table about-aat-table" aria-label="Getty AAT mapping for all 73 canonical places">
+                  <caption class="sr-only">Canonical place names linked to Getty Art and Architecture Thesaurus concepts</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Place</th>
+                      <th scope="col">AAT ID</th>
+                      <th scope="col">Label &amp; hierarchy</th>
+                      <th scope="col">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="aboutAatTableBody"></tbody>
+                </table>
+              </div>
+            </details>
+          </section>
+
+          <section class="about-section">
+            <h2 class="about-heading">Sources &amp; credits</h2>
+            <ul class="about-sources">
+              <li>
+                <a href="https://me.lacounty.gov/case-search/" target="_blank" rel="noopener">Los Angeles County Department of Medical Examiner &mdash; Case Search</a>
+                <span>Primary public records archive (1941&ndash;2026)</span>
+              </li>
+              <li>
+                <a href="https://www.getty.edu/research/tools/vocabularies/aat/" target="_blank" rel="noopener">Getty Art &amp; Architecture Thesaurus (AAT)</a>
+                <span>Controlled vocabulary for place normalization, licensed under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a></span>
+              </li>
+              <li>
+                <a href="https://laist.com/brief/shooting-deaths-of-unhoused-people" target="_blank" rel="noopener">LAist &amp; The LA Local (2026)</a>
+                <span>Reporting on unhoused mortality and ME reporting estimates</span>
+              </li>
+              <li>
+                <a href="https://www.tandfonline.com/doi/full/10.1080/13576275.2024.2418971" target="_blank" rel="noopener"><em>Death Studies</em> (2024)</a>
+                <span>2021 LA County ME jurisdiction &amp; unclaimed deaths context</span>
+              </li>
+              <li>
+                Visual homage
+                <span>Inspired by the quiet architectural clarity of Chris Ware&rsquo;s editorial diagrams; original illustrations generated for this project. Independent work, not affiliated with or endorsed by Chris Ware, Getty, or Los Angeles County.</span>
+              </li>
+            </ul>
+          </section>
+        </article>
+      <div class="about-page-foot">
+        <button type="button" class="quiet-btn" id="aboutBackFootBtn">&larr; Back to explorer</button>
+      </div>
+    </section>
+
+    <footer class="quiet-footer global-footer" id="footerSource">
+      Los Angeles County Medical Examiner public archive &middot; Names removed &middot; Data accessed Dec 23, 2026
+    </footer>
+  </div>
+
+  <div id="tooltip" class="tooltip" role="status" aria-hidden="true"></div>
+  <script src="app.js"></script>
+</body>
+</html>
