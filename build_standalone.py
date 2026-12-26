@@ -40,8 +40,12 @@ else:
     data_script = f"window.__CORONER_DATA__ = {bundle_safe};"
     mode_desc = f"inline JSON ({os.path.getsize(json_path)/1024:.1f} KB)"
 
+obs_path = os.path.join(ROOT, "observations.js")
+obs_js = open(obs_path, encoding="utf-8").read() if os.path.exists(obs_path) else ""
+
 scenes_json = json.dumps(scenes, separators=(",", ":"))
 html = html.replace('<link rel="stylesheet" href="styles.css" />', f"<style>\n{css}\n</style>")
+html = html.replace('<script src="observations.js"></script>', f"<script>\n{obs_js}\n</script>")
 html = html.replace(
     '<script src="app.js"></script>',
     f"<script>window.__BANNER_SCENES__ = {scenes_json};\n{data_script}</script>\n<script>\n{js}\n</script>",

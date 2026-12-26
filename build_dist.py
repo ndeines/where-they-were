@@ -14,6 +14,7 @@ DIST = os.path.join(ROOT, "dist")
 PUBLIC_FILES = [
     "index.html",
     "styles.css",
+    "observations.js",
     "app.js",
     "assets/banner_morning.jpg",
     "assets/banner_afternoon.jpg",

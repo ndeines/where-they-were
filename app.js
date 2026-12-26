@@ -1829,114 +1829,83 @@
       if (d === 0) return `right around the usual ${baseMed}`;
       return `${numWord(Math.abs(d))} year${Math.abs(d) === 1 ? "" : "s"} ${d > 0 ? "older" : "younger"} than the usual ${baseMed}`;
     };
-    const friendlyName = (name) => {
-      const map = {
-        "Hospital": "a hospital",
-        "Residence": "home",
-        "Street": "the street",
-        "Vehicle & RV": "a vehicle or RV",
-        "Sidewalk & Bench": "a sidewalk or bench",
-        "Motel": "a motel",
-        "Hotel & Lodging": "a hotel",
-        "Freeway & Ramp": "a freeway or ramp",
-        "Nursing & Hospice": "a nursing home or hospice",
-        "Parking Lot": "a parking lot",
-        "Garage": "a garage",
-        "Alley": "an alley",
-        "Jail & Custody": "jail or custody",
-        "Rehab & Recovery": "rehab or recovery",
-        "Rail & Metro": "a train or Metro line",
-        "Bus & Stop": "a bus or bus stop",
-        "Mountain & Cliff": "a mountain or cliff",
-        "Beach": "the beach",
-        "Aircraft": "an aircraft",
-        "Airport": "an airport",
-        "Ocean": "the ocean",
-        "Pier": "a pier",
-        "River": "a river or riverbed",
-        "Aqueduct & Lake": "a lake or aqueduct",
-        "Park": "a park",
-        "Hillside": "a hillside",
-        "Shelter & SRO": "a shelter or SRO",
-        "Encampment": "an encampment",
-        "Junkyard & Bin": "a junkyard or bin",
-        "Hyperbaric Chamber": "a hyperbaric chamber",
-        "Amusement Park": "an amusement park",
-        "Golf Course": "a golf course",
-        "Shooting Range": "a shooting range",
-        "Morgue & Funeral": "a morgue or funeral home",
-        "Cemetery": "a cemetery",
-        "Cabin & Barn": "a cabin or barn",
-        "Campground": "a campground",
-        "Pool & Hot Tub": "a pool or hot tub",
-        "Restroom & Bath": "a restroom or bath",
-        "School & Campus": "a school or campus",
-        "Place of Worship": "a place of worship",
-        "Civic Building": "a civic building",
-        "Industrial Site": "an industrial site",
-        "Warehouse & Shed": "a warehouse or shed",
-        "Store & Office": "a store or office",
-        "Bar & Restaurant": "a bar or restaurant",
-        "Yard & Patio": "a yard or patio",
-        "Driveway": "a driveway",
-        "Mobile Home": "a mobile home",
-        "Canyon": "a canyon",
-        "Flood Channel": "a flood channel",
-        "Hallway & Stairs": "a hallway or stairs",
-        "Trail & Bike Path": "a trail or bike path",
-        "Trees & Brush": "trees or brush",
-        "Vacant Lot": "a vacant lot",
-        "Construction Site": "a construction site",
-        "Shipping Container": "a shipping container",
-        "Library": "a library",
-        "Cultural Venue": "a cultural venue",
-        "Racetrack": "a racetrack",
-        "Attic": "an attic",
-        "Basement": "a basement",
-        "Gym & Sports": "a gym or sports venue",
-        "Bridge & Tunnel": "a bridge or tunnel",
-        "Intersection": "an intersection",
-        "Roof & Utility": "a roof or utility space",
-        "Harbor & Dock": "a harbor or dock",
-        "Ship & Boat": "a ship or boat",
-        "Gas Station": "a gas station",
-        "Ambulance": "an ambulance",
-        "ICU": "an ICU",
-        "ER & Urgent Care": "an ER or urgent care",
-      };
-      return map[name] || name.toLowerCase();
-    };
+    const obsCfg = window.OBSERVATIONS_CONFIG || {};
+    const friendlyMap = obsCfg.friendlyNames || {};
+    const templates = obsCfg.templates || {};
+    const friendlyName = (name) => friendlyMap[name] || name.toLowerCase();
     const atPlace = (name) => (name === "Residence" ? "at home" : `in ${friendlyName(name)}`);
+    const renderTpl = (id, vars) => {
+      const entry = templates[id];
+      if (!entry || entry.enabled === false || !entry.text) return null;
+      return String(entry.text).replace(/\{([a-z0-9_]+)\}/gi, (m, k) => (k in vars ? String(vars[k]) : m));
+    };
 
     const obs = [];
-    const push = (html, site = null) => obs.push({ html, site });
+    const pushTpl = (id, vars, site = null) => {
+      const html = renderTpl(id, vars);
+      if (html) obs.push({ html, site });
+    };
 
-    // 1–4. Concentration & top sites
+    // 1–4. Concentration & top places
     if (cGroups.length >= 2) {
       const top2 = cGroups[0].count + cGroups[1].count;
-      push(`Most lives here end in familiar places: <strong>${sharePhrase(top2)}</strong> died ${atPlace(cGroups[0].name)} or ${atPlace(cGroups[1].name)}${eraIn}.`, cGroups[0].name);
-      push(`More people die ${atPlace(cGroups[0].name)} than anywhere else — ${sharePhrase(cGroups[0].count)} of everyone in these records${eraIn}.`, cGroups[0].name);
-      push(`<strong>${capFirst(friendlyName(cGroups[1].name))}</strong> comes right behind ${friendlyName(cGroups[0].name)} — ${fmtNum(cGroups[1].count)} people${eraIn}.`, cGroups[1].name);
+      pushTpl("top2_share", {
+        top2_share: sharePhrase(top2),
+        top1_at: atPlace(cGroups[0].name),
+        top2_at: atPlace(cGroups[1].name),
+        era_in: eraIn,
+      }, cGroups[0].name);
+      pushTpl("top1_share", {
+        top1_at: atPlace(cGroups[0].name),
+        top1_share: sharePhrase(cGroups[0].count),
+        era_in: eraIn,
+      }, cGroups[0].name);
+      pushTpl("runner_up", {
+        top2_cap: capFirst(friendlyName(cGroups[1].name)),
+        top1_name: friendlyName(cGroups[0].name),
+        top2_count: fmtNum(cGroups[1].count),
+        era_in: eraIn,
+      }, cGroups[1].name);
     }
     if (cGroups.length >= 3) {
       const top3 = cGroups[0].count + cGroups[1].count + cGroups[2].count;
-      push(`Just three places — ${friendlyName(cGroups[0].name)}, ${friendlyName(cGroups[1].name)}, and ${friendlyName(cGroups[2].name)} — hold about <strong>${Math.round((top3 / Math.max(1, total)) * 100)} percent</strong> of the archive${eraIn}.`, cGroups[2].name);
+      pushTpl("top3_share", {
+        top1_name: friendlyName(cGroups[0].name),
+        top2_name: friendlyName(cGroups[1].name),
+        top3_name: friendlyName(cGroups[2].name),
+        top3_pct: Math.round((top3 / Math.max(1, total)) * 100),
+        era_in: eraIn,
+      }, cGroups[2].name);
     }
 
-    // 5–6. Long tail & singular sites
+    // 5–6. Rare tail & single-case places
     const rare = cGroups.filter((g) => g.count <= 15);
     if (rare.length) {
       const rareSum = rare.reduce((a, g) => a + g.count, 0);
-      push(`<strong>${capFirst(numWord(rare.length))}</strong> kinds of places appear fifteen times or fewer — a quiet corner of the city’s memory, just ${fmtNum(rareSum)} people in all${eraIn}.`, rare[rare.length - 1].name);
+      pushTpl("rare_tail", {
+        rare_count_word: capFirst(numWord(rare.length)),
+        rare_count: fmtNum(rare.length),
+        rare_sum: fmtNum(rareSum),
+        era_in: eraIn,
+      }, rare[rare.length - 1].name);
     }
     const singles = cGroups.filter((g) => g.count === 1);
     if (singles.length === 1) {
-      push(`One place shows up only a single time here: <strong>${friendlyName(singles[0].name)}</strong>.`, singles[0].name);
+      pushTpl("single_place_one", {
+        single1_name: friendlyName(singles[0].name),
+        era_in: eraIn,
+      }, singles[0].name);
     } else if (singles.length > 1) {
-      push(`<strong>${capFirst(numWord(singles.length))}</strong> places appear only once${eraIn}, including <strong>${friendlyName(singles[0].name)}</strong> and ${friendlyName(singles[1].name)}.`, singles[0].name);
+      pushTpl("single_place_many", {
+        singles_count_word: capFirst(numWord(singles.length)),
+        singles_count: fmtNum(singles.length),
+        single1_name: friendlyName(singles[0].name),
+        single2_name: friendlyName(singles[1].name),
+        era_in: eraIn,
+      }, singles[0].name);
     }
 
-    // 7–10. Age extremes & spreads (skip generic duplicate if site already has its own line)
+    // 7–10. Age extremes & spreads (skip generic duplicate if place already has its own line)
     const bespokeAgeSites = new Set(["Street", "Freeway & Ramp", "Nursing & Hospice", "Alley", "Jail & Custody", "Rehab & Recovery", "Hospital"]);
     const sizable = cGroups.filter((g) => stOf(g).n >= 20 && stOf(g).median != null);
     if (sizable.length >= 2) {
@@ -1944,10 +1913,18 @@
       const oldest = [...sizable].sort((a, b2) => stOf(b2).median - stOf(a).median)[0];
       const ys = stOf(youngest), os = stOf(oldest);
       if (!bespokeAgeSites.has(youngest.name)) {
-        push(`Among more common places, people who die in <strong>${friendlyName(youngest.name)}</strong> are the youngest — typically around age <strong>${Math.round(ys.median)}</strong>.`, youngest.name);
+        pushTpl("age_youngest_common", {
+          name: friendlyName(youngest.name),
+          median: Math.round(ys.median),
+          era_in: eraIn,
+        }, youngest.name);
       }
       if (!bespokeAgeSites.has(oldest.name)) {
-        push(`Among more common places, people at <strong>${friendlyName(oldest.name)}</strong> are the oldest — typically around age <strong>${Math.round(os.median)}</strong>.`, oldest.name);
+        pushTpl("age_oldest_common", {
+          name: friendlyName(oldest.name),
+          median: Math.round(os.median),
+          era_in: eraIn,
+        }, oldest.name);
       }
     }
     const spreadPool = cGroups.filter((g) => stOf(g).n >= 25 && stOf(g).p25 != null && stOf(g).p75 != null);
@@ -1956,87 +1933,166 @@
       const widest = [...spreadPool].sort((a, b2) => iqr(b2) - iqr(a))[0];
       const narrow = [...spreadPool].sort((a, b2) => iqr(a) - iqr(b2))[0];
       const ws = stOf(widest), ns = stOf(narrow);
-      push(`<strong>${capFirst(friendlyName(widest.name))}</strong> spans one of the widest age ranges here, with most people between <strong>${Math.round(ws.p25)} and ${Math.round(ws.p75)}</strong>.`, widest.name);
-      push(`Most people who die in <strong>${friendlyName(narrow.name)}</strong> are close in age — usually between <strong>${Math.round(ns.p25)} and ${Math.round(ns.p75)}</strong>.`, narrow.name);
+      pushTpl("age_spread_widest", {
+        name_cap: capFirst(friendlyName(widest.name)),
+        name: friendlyName(widest.name),
+        p25: Math.round(ws.p25),
+        p75: Math.round(ws.p75),
+        era_in: eraIn,
+      }, widest.name);
+      pushTpl("age_spread_narrow", {
+        name: friendlyName(narrow.name),
+        p25: Math.round(ns.p25),
+        p75: Math.round(ns.p75),
+        era_in: eraIn,
+      }, narrow.name);
     }
 
     // 11–17. Specific iconic LA places
-    const addAgeObs = (name, fn) => {
+    const addAgeObs = (tplId, name) => {
       const g = cMap.get(name);
       const st = g ? stOf(g) : null;
       if (g && st.median != null && st.n >= 5) {
-        push(fn(g, Math.round(st.median)), name);
+        const m = Math.round(st.median);
+        pushTpl(tplId, {
+          count: fmtNum(g.count),
+          median: m,
+          vs_usual: ageVsUsual(m),
+          era_in: eraIn,
+        }, name);
       }
     };
-    addAgeObs("Street", (g, m) => `On LA’s <strong>streets</strong>, people tend to die around age <strong>${m}</strong> — ${ageVsUsual(m)}${eraIn}.`);
-    addAgeObs("Freeway & Ramp", (g, m) => `On <strong>freeways and ramps</strong>, life rarely reaches old age; the typical person is around <strong>${m}</strong>${eraIn}.`);
-    addAgeObs("Nursing & Hospice", (g, m) => `At <strong>nursing homes and hospice</strong>, lives stretch longest — typically around age <strong>${m}</strong>${eraIn}.`);
-    addAgeObs("Alley", (g, m) => `Quiet <strong>alleys</strong> appear ${fmtNum(g.count)} times here, where the typical person is around <strong>${m}</strong>.`);
-    addAgeObs("Jail & Custody", (g, m) => `In <strong>jail and custody</strong>, people typically die around age <strong>${m}</strong> — ${ageVsUsual(m)}.`);
-    addAgeObs("Rehab & Recovery", (g, m) => `Inside <strong>rehab and recovery</strong> spaces, the typical age is <strong>${m}</strong> — ${ageVsUsual(m)}.`);
-    addAgeObs("Hospital", (g, m) => `Inside <strong>hospitals</strong>, the typical person is around age <strong>${m}</strong> — ${ageVsUsual(m)}.`);
+    addAgeObs("place_street", "Street");
+    addAgeObs("place_freeway", "Freeway & Ramp");
+    addAgeObs("place_nursing", "Nursing & Hospice");
+    addAgeObs("place_alley", "Alley");
+    addAgeObs("place_jail", "Jail & Custody");
+    addAgeObs("place_rehab", "Rehab & Recovery");
+    addAgeObs("place_hospital", "Hospital");
 
     // 18–27. Pairwise LA contrasts (direction-safe across every era)
     const addPair = (aName, bName, fn) => {
       const a = cMap.get(aName), b2 = cMap.get(bName);
-      if (a && b2) push(fn(a, b2), a.count >= b2.count ? a.name : b2.name);
+      if (a && b2) fn(a, b2, a.count >= b2.count ? a.name : b2.name);
     };
-    addPair("Vehicle & RV", "Sidewalk & Bench", (a, b2) => {
+    addPair("Vehicle & RV", "Sidewalk & Bench", (a, b2, site) => {
       const [hi, lo] = a.count >= b2.count ? [a, b2] : [b2, a];
-      const prepHi = hi.name === "Sidewalk & Bench" ? "on" : "in";
-      const prepLo = lo.name === "Sidewalk & Bench" ? "on" : "in";
-      return `More people here die ${prepHi} <strong>${friendlyName(hi.name)}</strong> than ${prepLo} ${friendlyName(lo.name)} (${fmtNum(hi.count)} compared with ${fmtNum(lo.count)})${eraIn}.`;
+      pushTpl("pair_vehicle_sidewalk", {
+        hi_prep: hi.name === "Sidewalk & Bench" ? "on" : "in",
+        lo_prep: lo.name === "Sidewalk & Bench" ? "on" : "in",
+        hi_name: friendlyName(hi.name),
+        lo_name: friendlyName(lo.name),
+        hi_count: fmtNum(hi.count),
+        lo_count: fmtNum(lo.count),
+        era_in: eraIn,
+      }, site);
     });
-    addPair("Motel", "Hotel & Lodging", (a, b2) => {
+    addPair("Motel", "Hotel & Lodging", (a, b2, site) => {
       const [hi, lo] = a.count >= b2.count ? [a, b2] : [b2, a];
-      const ar = approxRatio(hi.count / Math.max(1, lo.count), "roughly");
-      return `<strong>${capFirst(friendlyName(hi.name))}</strong> turns up <strong>${ar}</strong> as often as ${friendlyName(lo.name)}${eraIn} — a quiet portrait of how the city lives.`;
+      pushTpl("pair_motel_hotel", {
+        hi_cap: capFirst(friendlyName(hi.name)),
+        lo_name: friendlyName(lo.name),
+        ratio: approxRatio(hi.count / Math.max(1, lo.count), "roughly"),
+        era_in: eraIn,
+      }, site);
     });
-    addPair("Parking Lot", "Garage", (a, b2) => {
+    addPair("Parking Lot", "Garage", (a, b2, site) => {
       const [hi, lo] = a.count >= b2.count ? [a, b2] : [b2, a];
-      const ar = approxRatio(hi.count / Math.max(1, lo.count), "about");
-      return `<strong>${capFirst(friendlyName(hi.name))}</strong> shows up <strong>${ar}</strong> as often as ${friendlyName(lo.name)} (${fmtNum(hi.count)} vs ${fmtNum(lo.count)})${eraIn}.`;
+      pushTpl("pair_parking_garage", {
+        hi_cap: capFirst(friendlyName(hi.name)),
+        lo_name: friendlyName(lo.name),
+        ratio: approxRatio(hi.count / Math.max(1, lo.count), "about"),
+        hi_count: fmtNum(hi.count),
+        lo_count: fmtNum(lo.count),
+        era_in: eraIn,
+      }, site);
     });
-    addPair("Shelter & SRO", "Encampment", (a, b2) => {
+    addPair("Shelter & SRO", "Encampment", (a, b2, site) => {
       const sa = stOf(a), sb = stOf(b2);
       const [hi, lo] = b2.count >= a.count ? [b2, a] : [a, b2];
+      const lbl = (nm) => (nm === "Encampment" ? "encampments" : "shelters and single-room hotels");
       const medBit = sa.median != null && sb.median != null
         ? ` — people in encampments are typically around ${Math.round(sb.median)}, versus ${Math.round(sa.median)} in shelters`
         : "";
-      const lbl = (nm) => (nm === "Encampment" ? "encampments" : "shelters and single-room hotels");
-      return `<strong>${capFirst(lbl(hi.name))}</strong> outnumber ${lbl(lo.name)} (${fmtNum(hi.count)} to ${fmtNum(lo.count)})${medBit}${eraIn}.`;
+      pushTpl("pair_shelter_encampment", {
+        hi_label_cap: capFirst(lbl(hi.name)),
+        lo_label: lbl(lo.name),
+        hi_count: fmtNum(hi.count),
+        lo_count: fmtNum(lo.count),
+        med_bit: medBit,
+        era_in: eraIn,
+      }, site);
     });
-    addPair("Rail & Metro", "Bus & Stop", (a, b2) => {
+    addPair("Rail & Metro", "Bus & Stop", (a, b2, site) => {
       const [hi, lo] = a.count >= b2.count ? [a, b2] : [b2, a];
-      const ar = approxRatio(hi.count / Math.max(1, lo.count), "about");
-      return `<strong>${capFirst(friendlyName(hi.name))}</strong> appears <strong>${ar}</strong> as often as ${friendlyName(lo.name)} in the city’s files${eraIn}.`;
+      pushTpl("pair_rail_bus", {
+        hi_cap: capFirst(friendlyName(hi.name)),
+        lo_name: friendlyName(lo.name),
+        ratio: approxRatio(hi.count / Math.max(1, lo.count), "about"),
+        era_in: eraIn,
+      }, site);
     });
-    addPair("Mountain & Cliff", "Beach", (a, b2) => {
+    addPair("Mountain & Cliff", "Beach", (a, b2, site) => {
       const [hi, lo] = a.count >= b2.count ? [a, b2] : [b2, a];
-      return `More lives end at <strong>${friendlyName(hi.name)}</strong> than at ${friendlyName(lo.name)} (${fmtNum(hi.count)} vs ${fmtNum(lo.count)})${eraIn}.`;
+      pushTpl("pair_mountain_beach", {
+        hi_name: friendlyName(hi.name),
+        lo_name: friendlyName(lo.name),
+        hi_count: fmtNum(hi.count),
+        lo_count: fmtNum(lo.count),
+        era_in: eraIn,
+      }, site);
     });
-    addPair("Ocean", "Pier", (a, b2) =>
-      `The open <strong>ocean</strong> appears ${fmtNum(a.count)} times here; <strong>piers</strong> only ${fmtNum(b2.count)}${eraIn}.`);
-    addPair("River", "Aqueduct & Lake", (a, b2) =>
-      `Along the <strong>river and riverbed</strong>: ${fmtNum(a.count)} people. At <strong>lakes and aqueducts</strong>: ${fmtNum(b2.count)}${eraIn}.`);
-    addPair("Aircraft", "Airport", (a, b2) => {
+    addPair("Ocean", "Pier", (a, b2, site) => {
+      pushTpl("pair_ocean_pier", {
+        ocean_count: fmtNum(a.count),
+        pier_count: fmtNum(b2.count),
+        era_in: eraIn,
+      }, site);
+    });
+    addPair("River", "Aqueduct & Lake", (a, b2, site) => {
+      pushTpl("pair_river_lake", {
+        river_count: fmtNum(a.count),
+        lake_count: fmtNum(b2.count),
+        era_in: eraIn,
+      }, site);
+    });
+    addPair("Aircraft", "Airport", (a, b2, site) => {
       const [hi, lo] = a.count >= b2.count ? [a, b2] : [b2, a];
-      return `More deaths are tied to <strong>${friendlyName(hi.name)}</strong> than to ${friendlyName(lo.name)} (${fmtNum(hi.count)} vs ${fmtNum(lo.count)})${eraIn}.`;
+      pushTpl("pair_aircraft_airport", {
+        hi_name: friendlyName(hi.name),
+        lo_name: friendlyName(lo.name),
+        hi_count: fmtNum(hi.count),
+        lo_count: fmtNum(lo.count),
+        era_in: eraIn,
+      }, site);
     });
-    addPair("Park", "Hillside", (a, b2) =>
-      `City <strong>parks</strong> hold ${fmtNum(a.count)} stories here; <strong>hillsides and embankments</strong> hold ${fmtNum(b2.count)}${eraIn}.`);
+    addPair("Park", "Hillside", (a, b2, site) => {
+      pushTpl("pair_park_hillside", {
+        park_count: fmtNum(a.count),
+        hillside_count: fmtNum(b2.count),
+        era_in: eraIn,
+      }, site);
+    });
 
     // 28. Outdoor & transit cluster
     const outdoorNames = ["Street", "Sidewalk & Bench", "Freeway & Ramp", "Alley", "Vehicle & RV"];
     const outdoorSum = outdoorNames.reduce((acc, nm) => acc + (cMap.get(nm)?.count || 0), 0);
     if (outdoorSum > 0) {
-      push(`Outside walls and roofs — on streets, sidewalks, alleys, freeways, and inside cars — sit <strong>${fmtNum(outdoorSum)}</strong> people, ${sharePhrase(outdoorSum)} in the archive${eraIn}.`, "Street");
+      pushTpl("cluster_outdoor", {
+        count: fmtNum(outdoorSum),
+        share: sharePhrase(outdoorSum),
+        era_in: eraIn,
+      }, "Street");
     }
 
-    // 29. Water & Wild zone (names span the full Water & Wild category)
+    // 29. Water & Wild zone
     const wwIdx = zones.indexOf("Water & Wild");
     if (wwIdx >= 0 && zoneCounts[wwIdx] > 0) {
-      push(`Los Angeles’s water and wild edges — oceans, beaches, harbors, rivers, flood channels, canyons, and mountains — make up <strong>${sharePhrase(zoneCounts[wwIdx])}</strong> of the archive${eraIn} (${fmtNum(zoneCounts[wwIdx])} people).`, "River");
+      pushTpl("cluster_water_wild", {
+        count: fmtNum(zoneCounts[wwIdx]),
+        share: sharePhrase(zoneCounts[wwIdx]),
+        era_in: eraIn,
+      }, "River");
     }
 
     // 30–32. Calendar & seasons
@@ -2047,12 +2103,19 @@
         if (globalMonths[m] > globalMonths[peakM]) peakM = m;
         if (globalMonths[m] < globalMonths[lowM]) lowM = m;
       }
-      push(`<strong>${MONTH_FULL[peakM]}</strong> is the heaviest month of the year${eraIn}, bringing more recorded deaths than any other month.`);
-      push(`<strong>${MONTH_FULL[lowM]}</strong> is the quietest month on the calendar${eraIn}, with the fewest deaths overall.`);
+      pushTpl("month_peak", { month: MONTH_FULL[peakM], era_in: eraIn });
+      pushTpl("month_low", { month: MONTH_FULL[lowM], era_in: eraIn });
       const jun = globalMonths[5], dec = globalMonths[11];
       if (jun > 0 && dec > 0) {
         const hi = dec >= jun ? ["December", dec, "June", jun, "Winter"] : ["June", jun, "December", dec, "Summer"];
-        push(`${hi[4]} runs a little heavier here: <strong>${hi[0]}</strong> holds ${fmtNum(hi[1])} people, compared with ${fmtNum(hi[3])} in ${hi[2]}.`);
+        pushTpl("season_contrast", {
+          season: hi[4],
+          hi_month: hi[0],
+          hi_count: fmtNum(hi[1]),
+          lo_month: hi[2],
+          lo_count: fmtNum(hi[3]),
+          era_in: eraIn,
+        });
       }
     }
 
@@ -2072,30 +2135,74 @@
       }
     }
     if (bestSkew) {
-      push(`Of all the larger places, <strong>${esc(bestSkew.g.name)}</strong> moves most with the seasons — ${MONTH_FULL[bestSkew.mxM]} brings <strong>${ratioWord(bestSkew.ratio)}</strong> as many deaths as its quietest month.`, bestSkew.g.name);
+      pushTpl("season_biggest_swing", {
+        name: esc(bestSkew.g.name),
+        peak_month: MONTH_FULL[bestSkew.mxM],
+        ratio: ratioWord(bestSkew.ratio),
+        era_in: eraIn,
+      }, bestSkew.g.name);
     }
 
     // 34–39. Life middle, completeness, time span & typed phrasing behind the names
     if (baseMed != null && baseSt.p25 != null && baseSt.p75 != null) {
-      push(`Look at everyone here at once${eraIn} and the middle falls right around age <strong>${baseMed}</strong> — half died between <strong>${Math.round(baseSt.p25)} and ${Math.round(baseSt.p75)}</strong>.`);
+      pushTpl("archive_age_middle", {
+        median: baseMed,
+        p25: Math.round(baseSt.p25),
+        p75: Math.round(baseSt.p75),
+        era_in: eraIn,
+      });
     }
     if (total > 0) {
       const ageFrac = withAge / total;
       const lead = ageFrac >= 0.97 ? "Nearly every file" : `About ${Math.round(ageFrac * 100)} percent of files`;
-      push(`${lead} includes an age — ${fmtNum(withAge)} out of ${fmtNum(total)} people carry that number.`);
+      pushTpl("archive_age_coverage", {
+        lead,
+        with_age: fmtNum(withAge),
+        total: fmtNum(total),
+        era_in: eraIn,
+      });
     }
     if (minYear < 9999 && maxYear > minYear) {
-      push(`These records span from <strong>${minYear} to ${maxYear}</strong> — ${maxYear - minYear + 1} years of Los Angeles, kept one brief line at a time.`);
+      pushTpl("archive_year_span", {
+        min_year: minYear,
+        max_year: maxYear,
+        years: maxYear - minYear + 1,
+        era_in: eraIn,
+      });
     }
     if (state.cohort === "all" && withDate > 0 && pre2000 > 0) {
-      push(`Only a small sliver of these files dates before 2000; almost all of the county’s online record begins in this century.`);
+      pushTpl("archive_pre2000", { era_in: eraIn });
     }
     if (cGroups.length) {
       const mostRaw = [...cGroups].sort((a, b2) => b2.rawCount - a.rawCount)[0];
-      push(`Investigators wrote down “${esc(mostRaw.name)}” <strong>${fmtNum(mostRaw.rawCount)}</strong> different ways before we gathered them under one name.`, mostRaw.name);
+      pushTpl("archive_most_variants", {
+        name: esc(mostRaw.name),
+        raw_count: fmtNum(mostRaw.rawCount),
+        era_in: eraIn,
+      }, mostRaw.name);
     }
     if (uniqueRawSeen.size > cGroups.length) {
-      push(`Behind these <strong>${cGroups.length}</strong> simple place names sit <strong>${fmtNum(uniqueRawSeen.size)}</strong> different typed and abbreviated descriptions.`, "__about__");
+      pushTpl("archive_raw_total", {
+        place_count: cGroups.length,
+        raw_count: fmtNum(uniqueRawSeen.size),
+        era_in: eraIn,
+      }, "__about__");
+    }
+
+    // 40. Optional hand-written notes from observations.js (`custom: [...]`)
+    const customVars = {
+      total: fmtNum(total),
+      base_med: baseMed != null ? String(baseMed) : "",
+      place_count: fmtNum(cGroups.length),
+      raw_count: fmtNum(uniqueRawSeen.size),
+      era_in: eraIn,
+    };
+    const customList = Array.isArray(obsCfg.custom) ? obsCfg.custom : [];
+    for (const item of customList) {
+      if (!item || item.enabled === false || !item.text) continue;
+      if (Array.isArray(item.eras) && item.eras.length && !item.eras.includes(state.cohort)) continue;
+      const html = String(item.text).replace(/\{([a-z0-9_]+)\}/gi, (m, k) => (k in customVars ? customVars[k] : m));
+      obs.push({ html, site: item.link || null });
     }
 
     // Gentle Fisher–Yates shuffle so every visit feels quietly fresh (keep index 0 varied)
@@ -2172,11 +2279,12 @@
     clearInterval(state.obsTimer);
     state.obsTimer = null;
     if (state.obsPaused || state.observations.length < 2) return;
+    const ms = Math.max(2500, Number((window.OBSERVATIONS_CONFIG && window.OBSERVATIONS_CONFIG.intervalMs) || 8500));
     state.obsTimer = setInterval(() => {
       if (state.obsPaused || state.obsHoverPaused || state.aboutOpen || document.hidden) return;
       state.obsIdx = (state.obsIdx + 1) % state.observations.length;
       renderObservation(true);
-    }, 8500);
+    }, ms);
   }
 
   function renderAll(scrollList) {
