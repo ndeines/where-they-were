@@ -31,7 +31,11 @@
           <button type="button" class="stamp-btn stamp-rare" id="randomRareBtn" title="Visit an uncommon place (shortcut: R)">
             <span class="stamp-icon" aria-hidden="true">
               <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
-                <path d="M7 1.2L8.4 5.6L12.8 7L8.4 8.4L7 12.8L5.6 8.4L1.2 7L5.6 5.6Z" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="#e4c786"/>
+                <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="0.95" fill="#e4c786"/>
+                <line x1="7" y1="0.8" x2="7" y2="2.6" stroke="currentColor" stroke-width="0.95"/>
+                <line x1="7" y1="11.4" x2="7" y2="13.2" stroke="currentColor" stroke-width="0.95"/>
+                <line x1="0.8" y1="7" x2="2.6" y2="7" stroke="currentColor" stroke-width="0.95"/>
+                <line x1="11.4" y1="7" x2="13.2" y2="7" stroke="currentColor" stroke-width="0.95"/>
                 <circle cx="7" cy="7" r="1.25" fill="#944c37"/>
               </svg>
             </span>
@@ -75,8 +79,8 @@
     <section class="options-shelf" id="optionsShelf" hidden aria-label="Dataset and filter controls">
       <div class="shelf-inner">
         <div class="shelf-group">
-          <span class="shelf-label">Taxonomy</span>
-          <div class="seg-underline" role="group" aria-label="Taxonomy view">
+          <span class="shelf-label">Grouping</span>
+          <div class="seg-underline" role="group" aria-label="Grouping view">
             <button type="button" class="u-btn active" id="modeCanonicalBtn" data-mode="canonical">Grouped (73)</button>
             <button type="button" class="u-btn" id="modeRawBtn" data-mode="raw">Raw Entries (1,755)</button>
           </div>
@@ -171,14 +175,14 @@
       </aside>
 
       <!-- Left Rail: Quiet Location Index -->
-      <aside class="index-rail" id="sitesDrawer" aria-label="Locations of death">
+      <aside class="index-rail" id="sitesDrawer" aria-label="Places of death">
         <div class="rail-controls">
           <input
             type="text"
             id="locationSearch"
             class="cw-search"
             placeholder="Search places&hellip;"
-            aria-label="Search locations"
+            aria-label="Search places"
             autocomplete="off"
           />
           <div class="rail-tabs" role="group" aria-label="Quick rarity toggle">
@@ -191,13 +195,13 @@
           </div>
         </div>
 
-        <div class="location-list" id="locationList" role="listbox" aria-label="Locations"></div>
+        <div class="location-list" id="locationList" role="listbox" aria-label="Places"></div>
 
         <div class="rail-foot" id="railFoot"><span class="hint-desktop">Use &uarr;/&darr; or R for somewhere rare</span><span class="hint-touch">Tap any place to explore</span></div>
       </aside>
 
       <!-- Main Reading Flow -->
-      <section class="story-column" aria-label="Selected location story">
+      <section class="story-column" aria-label="Selected place story">
         <!-- Plain Editorial Header + One-Sentence Summary -->
         <header class="site-header">
           <div class="site-eyebrow">
@@ -265,7 +269,7 @@
         <div class="tab-pane" id="pane-rarity" role="tabpanel" aria-labelledby="tab-rarity" hidden>
           <div class="sub-section">
             <div class="chart-head">
-              <span class="chart-caption" id="spectrumCaption">Where this place sits across all locations &mdash; select any dot to visit it</span>
+              <span class="chart-caption" id="spectrumCaption">Where this place sits across all 73 places &mdash; select any dot to visit it</span>
               <div class="tiny-toggle" role="group" aria-label="Spectrum view">
                 <button type="button" id="specAgeFreqBtn" class="active" aria-pressed="true" data-spec="age_freq">Age vs. total</button>
                 <button type="button" id="specZipfBtn" aria-pressed="false" data-spec="zipf">Rank curve</button>
@@ -329,8 +333,8 @@
             </div>
           </div>
           <div class="table-scroll">
-            <table class="cw-table" aria-label="Case records for selected location">
-              <caption class="sr-only">Case records for selected location (up to 50 shown)</caption>
+            <table class="cw-table" aria-label="Case records for selected place">
+              <caption class="sr-only">Case records for selected place (up to 50 shown)</caption>
               <thead>
                 <tr>
                   <th scope="col">Case #</th>
@@ -412,7 +416,7 @@
                 and distinguishing <em>Aircraft</em> from <em>Airport</em>, <em>Cemetery</em> from <em>Morgue &amp; Funeral</em>, <em>Library</em> from
                 <em>Cultural Venue</em>, and <em>Basement</em> from <em>Cabin &amp; Barn</em>. Later audits re-homed edge cases such as
                 <code>PACIFIC HOSP OF THE VALLEY</code>, <code>OCEAN PIER</code>, <code>USC Wrigley Institute</code>, and civic, fire, and police stations.
-                Every unedited phrase stays inspectable under <em>Records</em> and <em>Raw Entries</em>.
+                Every unedited phrase stays inspectable under <em>Records</em> (and in <em>Raw Entries</em> inside <em>Filters</em>).
               </li>
               <li>
                 <strong>Why manner, cause, gender &amp; race are left out:</strong> The county&rsquo;s bulk search index only provides case number, date, age,

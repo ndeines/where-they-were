@@ -869,7 +869,7 @@
     const gVals = gBins.map((c) => (isPct ? (c / gN) * 100 : c));
     const bVals = bBins.map((c) => (isPct ? (c / bN) * 100 : (c / bN) * gN));
     const rawMax = Math.max(1, ...gVals, ...bVals) * 1.18;
-    const maxVal = isPct ? (Math.max(...gVals, ...bVals) >= 85 ? 100 : Math.min(100, rawMax)) : niceAxisMax(rawMax);
+    const maxVal = isPct ? Math.min(100, niceAxisMax(rawMax)) : niceAxisMax(rawMax);
 
     const stepW = cw / AGE_BINS.length;
     const barW = stepW * 0.64;
@@ -883,7 +883,7 @@
     for (let t = 0; t <= 4; t++) {
       const val = (maxVal / 4) * t;
       const y = yOf(val);
-      const lbl = isPct ? `${val.toFixed(val < 10 ? 1 : 0)}%` : fmtNum(Math.round(val));
+      const lbl = isPct ? `${Math.abs(val - Math.round(val)) < 0.05 ? Math.round(val) : val.toFixed(1)}%` : fmtNum(Math.round(val));
       parts.push(`<line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${W - pad.right}" y2="${y.toFixed(1)}" stroke="#e3dac8" stroke-width="1"/>`);
       parts.push(`<text x="${pad.left - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="#555652" font-size="11" font-family="monospace">${lbl}</text>`);
     }
@@ -920,7 +920,7 @@
       const bh = Math.max(0, pad.top + ch - y);
       if (bh <= 14) continue;
       const gPct = ((gBins[i] / gN) * 100).toFixed(1);
-      parts.push(`<text x="${xC(i).toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" fill="#222326" stroke="#f7f2e7" stroke-width="8" stroke-linejoin="round" style="paint-order:stroke fill;" font-size="11" font-family="monospace" pointer-events="none">${isPct ? gPct + "%" : fmtNum(gBins[i])}</text>`);
+      parts.push(`<text x="${xC(i).toFixed(1)}" y="${(y - 7).toFixed(1)}" text-anchor="middle" fill="#222326" stroke="#f7f2e7" stroke-width="10" stroke-linejoin="round" style="paint-order:stroke fill;" font-size="11" font-family="monospace" pointer-events="none">${isPct ? gPct + "%" : fmtNum(gBins[i])}</text>`);
     }
 
     parts.push(`<line x1="${pad.left}" y1="${pad.top + ch}" x2="${W - pad.right}" y2="${pad.top + ch}" stroke="#222326" stroke-width="1.2"/>`);
@@ -950,7 +950,7 @@
       return;
     }
     if (els.spectrumCaption) {
-      els.spectrumCaption.textContent = "Where this place sits across all locations — select any dot to visit it";
+      els.spectrumCaption.textContent = `Where this place sits across all ${fmtNum(state.groups.length)} ${state.groups.length === 1 ? "place" : "places"} — select any dot to visit it`;
     }
     const W = 680, H = 222;
     const pad = { top: 14, right: 18, bottom: 44, left: 60 };
@@ -1334,7 +1334,7 @@
     }
     const rawCounts = Array.from(foldMap.values()).sort((a, b2) => b2.total - a.total);
     els.rawVariantsMeta.textContent = rawUniqueCount > rawCounts.length
-      ? `${fmtNum(rawCounts.length)} wording${rawCounts.length === 1 ? "" : "s"} (${fmtNum(rawUniqueCount)} incl. case)`
+      ? `${fmtNum(rawCounts.length)} wording${rawCounts.length === 1 ? "" : "s"} (${fmtNum(rawUniqueCount)} with caps)`
       : `${fmtNum(rawCounts.length)} wording${rawCounts.length === 1 ? "" : "s"}`;
 
     const activeLow = state.rawFilter ? state.rawFilter.toLowerCase() : null;
@@ -1391,7 +1391,10 @@
       ? ri.filter((idx) => b.rawPlaces[b.r[idx]].toLowerCase() === activeLow)
       : ri.slice();
 
-    const era = state.recordsEra || "newest";
+    if (els.recordsEraSelect) {
+      els.recordsEraSelect.hidden = ri.length <= 1;
+    }
+    const era = ri.length <= 1 ? "newest" : (state.recordsEra || "newest");
     let eraMeta = "";
     if (era === "oldest") {
       tableRows.reverse();
