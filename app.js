@@ -1,6 +1,6 @@
 /* ==========================================================================
    WHERE THEY WERE — Full LA County Medical Examiner Archive
-   Quiet Chris Ware monograph backed by gzipped columnar arrays (~25ms ops).
+   Quiet architectural monograph backed by gzipped columnar arrays (~25ms ops).
    ========================================================================== */
 
 (function () {
@@ -229,7 +229,7 @@
   }
 
   /* ==========================================================================
-     Minimalist Architectural SVG Icons (Chris Ware Monograph Aesthetic)
+     Minimalist Architectural SVG Icons (Flat Editorial Monograph Aesthetic)
      Strict 24x24 integer grid, uniform hairline charcoal stroke, flat spot fills
      ========================================================================== */
   function getIsoIcon(label, zone) {

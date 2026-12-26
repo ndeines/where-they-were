@@ -1,5 +1,5 @@
 /* ==========================================================================
-   WHERE THEY WERE — Quiet Chris Ware Design System
+   WHERE THEY WERE — Quiet Architectural Monograph Design System
    Less chrome, more paper. All depth sits calmly beneath the surface.
    ========================================================================== */
 
@@ -247,7 +247,7 @@ body {
   border-color: var(--slate-dark);
 }
 
-/* Custom Editorial Stamp Buttons (congruent with Chris Ware ruled plates) */
+/* Custom Editorial Stamp Buttons (congruent with ruled monograph plates) */
 .stamp-btn {
   appearance: none;
   display: inline-flex;
