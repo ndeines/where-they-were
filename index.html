@@ -262,10 +262,6 @@
               <dd id="factRange">&mdash;</dd>
             </div>
             <div>
-              <dt>Rarity</dt>
-              <dd id="factRarity">&mdash;</dd>
-            </div>
-            <div>
               <dt>Peak month</dt>
               <dd id="factPeakMonth">&mdash;</dd>
             </div>
@@ -285,6 +281,13 @@
             </div>
             <div class="svg-wrap chart-wide" id="spectrumChart"></div>
             <div class="mobile-swipe-hint">Swipe horizontally &rarr;</div>
+            <dl class="rarity-fact">
+              <div>
+                <dt>Rarity</dt>
+                <dd id="factRarity">&mdash;</dd>
+              </div>
+              <span class="rarity-fact-note">Share of all recorded deaths in the active era</span>
+            </dl>
           </div>
 
           <div class="sub-section time-full">
@@ -378,8 +381,8 @@
               Keeping those places visible is a small way of paying attention.
             </p>
             <p>
-              Everything runs quietly in your browser from one compressed file&mdash;no account required. If analytics is enabled by the host,
-              it records only anonymous, aggregate usage counts (never names, case numbers, or search queries).
+              Everything runs quietly in your browser from one compressed file&mdash;no account required. Aggregate usage counts are recorded
+              with Google Analytics and Tag Manager (never names, case numbers, or search queries; see <em>Privacy</em> below).
             </p>
           </section>
 
@@ -496,6 +499,54 @@
             </details>
           </section>
 
+          <section class="about-section" id="aboutPrivacy">
+            <h2 class="about-heading">Privacy</h2>
+            <ul class="about-list">
+              <li>
+                <strong>People in the archive:</strong> Names (<code>NameFirst</code>, <code>NameLast</code>) are removed before publishing
+                and are never stored in the site, repository, or CSV export. Ten literal street addresses that surfaced in the raw field were
+                redacted and excluded. Clicking any <code>Case #</code> opens the county&rsquo;s own public record directly on
+                <code>me.lacounty.gov</code>.
+              </li>
+              <li>
+                <strong>Visitors to this site:</strong> No accounts, no logins, no ads, and no personal profiles. Aggregate traffic and
+                interaction counts (pages viewed, places opened, tabs and filters used, CSV export counts) are collected via
+                <strong>Google Analytics 4</strong> (<code>G-EQNF2X9P4V</code>) and <strong>Google Tag Manager</strong>
+                (<code>GTM-KLB8NHS3</code>) with IP anonymization requested. Decedent names, case numbers, and raw search queries are never
+                sent.
+              </li>
+              <li>
+                <strong>Choices &amp; opt-out:</strong> Filtering, charts, and CSV downloads run locally in your browser from static files
+                served over HTTPS on GitHub Pages. Standard analytics cookies or scripts can be blocked anytime through your browser&rsquo;s
+                privacy settings, a content blocker, or the
+                <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics Opt-out Browser Add-on</a>.
+              </li>
+            </ul>
+          </section>
+
+          <section class="about-section" id="aboutLicense">
+            <h2 class="about-heading">License &amp; reuse</h2>
+            <ul class="about-list">
+              <li>
+                <strong>Underlying records:</strong> Sourced from public records published by the
+                <a href="https://me.lacounty.gov/case-search/" target="_blank" rel="noopener">Los Angeles County Department of Medical Examiner</a>.
+                Please credit the county and verify any applicable terms before redistributing.
+              </li>
+              <li>
+                <strong>Getty AAT mappings:</strong> Controlled-vocabulary links and hierarchy labels come from the Getty Art &amp;
+                Architecture Thesaurus (AAT), dedicated to the public domain under
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>.
+              </li>
+              <li>
+                <strong>Site code, grouping rules &amp; writing:</strong> The source code, normalization rules, and observation notes are
+                publicly visible at <a href="https://github.com/ndeines/where-they-were" target="_blank" rel="noopener">github.com/ndeines/where-they-were</a>.
+                Unless a separate license file is added, copyright (&copy; 2026 <em>where they were</em>) is reserved for original code,
+                illustrations, and editorial copy. Independent project&mdash;not affiliated with or endorsed by Los Angeles County, the Getty
+                Research Institute, or Chris Ware.
+              </li>
+            </ul>
+          </section>
+
           <section class="about-section">
             <h2 class="about-heading">Sources &amp; credits</h2>
             <ul class="about-sources">
@@ -527,8 +578,10 @@
       </div>
     </section>
 
-    <footer class="quiet-footer global-footer" id="footerSource">
-      Los Angeles County Medical Examiner public archive &middot; Names removed &middot; Data accessed Dec 23, 2026
+    <footer class="quiet-footer global-footer">
+      <span id="footerSource">Los Angeles County Medical Examiner public archive &middot; Names removed &middot; Data accessed Dec 23, 2026.</span>
+      &nbsp;&middot;&nbsp;
+      <button type="button" class="link-btn footer-link" id="footerPrivacyBtn">Privacy &amp; license</button>
     </footer>
   </div>
 

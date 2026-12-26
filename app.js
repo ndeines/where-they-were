@@ -2508,6 +2508,13 @@
     if (els.aboutBackFootBtn) {
       els.aboutBackFootBtn.addEventListener("click", () => setAboutOpen(false, true));
     }
+    if (els.footerPrivacyBtn) {
+      els.footerPrivacyBtn.addEventListener("click", () => {
+        setAboutOpen(true, false);
+        const sec = $("aboutPrivacy");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
 
     els.optionsToggleBtn.addEventListener("click", () => {
       closeCsvMenu(false);
@@ -2787,7 +2794,7 @@
       "factIqr", "factRange", "factRarity", "factPeakMonth",
       "spectrumCaption", "specAgeFreqBtn", "specZipfBtn", "specRareBtn", "spectrumChart", "timePanelCaption", "timeMonthBtn", "timeYearBtn",
       "timePeakMeta", "calendarGrid", "calendarKey", "yearChart",
-      "rawVariantsMeta", "rawVariantsCloud", "recordsEraSelect", "recordsTableMeta", "caseTableBody", "footerSource", "tooltip"
+      "rawVariantsMeta", "rawVariantsCloud", "recordsEraSelect", "recordsTableMeta", "caseTableBody", "footerSource", "footerPrivacyBtn", "tooltip"
     ].forEach((id) => { els[id] = $(id); });
 
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
