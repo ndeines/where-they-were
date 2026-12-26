@@ -23,6 +23,8 @@ PUBLIC_FILES = [
     "assets/banner_night.jpg",
     "data/cases_bundle.json.gz",
     "CNAME",
+    "robots.txt",
+    "sitemap.xml",
 ]
 
 
