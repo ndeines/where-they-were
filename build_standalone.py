@@ -42,10 +42,13 @@ else:
 
 obs_path = os.path.join(ROOT, "observations.js")
 obs_js = open(obs_path, encoding="utf-8").read() if os.path.exists(obs_path) else ""
+tour_path = os.path.join(ROOT, "tour.js")
+tour_js = open(tour_path, encoding="utf-8").read() if os.path.exists(tour_path) else ""
 
 scenes_json = json.dumps(scenes, separators=(",", ":"))
 html = html.replace('<link rel="stylesheet" href="styles.css" />', f"<style>\n{css}\n</style>")
 html = html.replace('<script src="observations.js"></script>', f"<script>\n{obs_js}\n</script>")
+html = html.replace('<script src="tour.js"></script>', f"<script>\n{tour_js}\n</script>")
 html = html.replace(
     '<script src="app.js"></script>',
     f"<script>window.__BANNER_SCENES__ = {scenes_json};\n{data_script}</script>\n<script>\n{js}\n</script>",

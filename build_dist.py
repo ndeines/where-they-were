@@ -15,6 +15,7 @@ PUBLIC_FILES = [
     "index.html",
     "styles.css",
     "observations.js",
+    "tour.js",
     "app.js",
     "assets/banner_morning.jpg",
     "assets/banner_afternoon.jpg",

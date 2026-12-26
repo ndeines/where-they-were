@@ -39,6 +39,7 @@
     currentScene: null,
     selectedKey: null,
     aboutOpen: false,
+    tourOpen: false,
     showAllRawChips: false,
     rawFilter: null,
     recordsEra: "newest",
@@ -2435,7 +2436,7 @@
     if (state.obsPaused || state.observations.length < 2) return;
     const ms = Math.max(2500, Number((window.OBSERVATIONS_CONFIG && window.OBSERVATIONS_CONFIG.intervalMs) || 8500));
     state.obsTimer = setInterval(() => {
-      if (state.obsPaused || state.obsHoverPaused || state.aboutOpen || document.hidden) return;
+      if (state.obsPaused || state.obsHoverPaused || state.aboutOpen || state.tourOpen || document.hidden) return;
       state.obsIdx = (state.obsIdx + 1) % state.observations.length;
       renderObservation(true);
     }, ms);
@@ -2513,6 +2514,14 @@
         setAboutOpen(true, false);
         const sec = $("aboutPrivacy");
         if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    const replayTourBtn = $("replayTourBtn");
+    if (replayTourBtn) {
+      replayTourBtn.addEventListener("click", () => {
+        if (window.__WTW_TOUR__ && typeof window.__WTW_TOUR__.start === "function") {
+          window.__WTW_TOUR__.start("about", replayTourBtn);
+        }
       });
     }
 
@@ -2754,7 +2763,7 @@
           return;
         }
       }
-      if (state.aboutOpen) return;
+      if (state.tourOpen || state.aboutOpen) return;
       if (evt.target && /INPUT|SELECT|TEXTAREA/.test(evt.target.tagName)) return;
       if (evt.key === "[" || evt.key === "ArrowUp") { evt.preventDefault(); stepSelection(-1); }
       else if (evt.key === "]" || evt.key === "ArrowDown") { evt.preventDefault(); stepSelection(1); }
@@ -2823,6 +2832,41 @@
       buildObservations();
       renderObservation(false);
       restartObsTimer();
+      window.__WTW_TOUR_API__ = {
+        setTourOpen: (flag) => { state.tourOpen = !!flag; },
+        switchTab: (tab) => switchTab(tab, false),
+        setAboutOpen: (open) => { if (state.aboutOpen !== !!open) setAboutOpen(!!open, false); },
+        setSitesDrawer: (open) => {
+          if (!els.sitesDrawer || !els.mobileSitesToggle) return;
+          els.sitesDrawer.classList.toggle("open", !!open);
+          els.mobileSitesToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        },
+        setOptionsShelf: (open) => {
+          if (!els.optionsShelf || !els.optionsToggleBtn) return;
+          els.optionsShelf.hidden = !open;
+          els.optionsToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        },
+        ensureGroupedMode: () => {
+          if (state.mode !== "canonical") {
+            state.mode = "canonical";
+            state.selectedKey = null;
+            state.rawFilter = null;
+            buildGroups();
+            applyFilters();
+            syncUI();
+            renderAll(false);
+          }
+        },
+        focusHeroTitle: () => {
+          if (!els.heroTitle) return;
+          els.heroTitle.setAttribute("tabindex", "-1");
+          els.heroTitle.focus({ preventScroll: true });
+        },
+        trackEvent,
+      };
+      if (window.__WTW_TOUR__ && typeof window.__WTW_TOUR__.onDataReady === "function") {
+        window.__WTW_TOUR__.onDataReady();
+      }
     } catch (err) {
       els.heroTitle.textContent = "Data load failed";
       els.heroSentence.textContent = String(err.message || err);

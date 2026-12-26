@@ -2026,3 +2026,230 @@ svg [tabindex="0"]:focus-visible,
   border-radius: 50%;
   border: 0.9px solid var(--ink);
 }
+
+/* ==========================================================================
+   First-Visit Interface Guide (Quiet Invitation + 4-Step Tour)
+   ========================================================================== */
+.tour-prompt {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 8900;
+  width: min(256px, calc(100vw - 24px));
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(34, 35, 38, 0.14);
+  padding: 12px 13px 11px;
+  color: var(--ink);
+}
+.tour-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.tour-prompt-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.tour-prompt-close {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--ink-muted);
+  font-size: 18px;
+  line-height: 1;
+  min-width: 28px;
+  min-height: 28px;
+  margin: -6px -6px -6px 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tour-prompt-close:hover {
+  color: var(--ink);
+}
+.tour-prompt-body {
+  margin: 0 0 9px;
+  font-size: 12px;
+  line-height: 1.42;
+  color: var(--ink-muted);
+}
+.tour-prompt-cta {
+  appearance: none;
+  background: var(--ink);
+  color: var(--paper-light);
+  border: 1px solid var(--ink);
+  padding: 6px 12px;
+  min-height: 30px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+.tour-prompt-cta:hover {
+  background: var(--terra-dark);
+  border-color: var(--terra-dark);
+}
+
+.tour-backdrop[hidden],
+.tour-ring[hidden],
+.tour-dialog[hidden] {
+  display: none !important;
+}
+.tour-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 8999;
+  background: transparent;
+}
+.tour-ring {
+  position: fixed;
+  z-index: 9000;
+  pointer-events: none;
+  border: 1.5px solid var(--terra);
+  border-radius: 2px;
+  box-shadow: 0 0 0 9999px rgba(34, 35, 38, 0.22);
+  transition: top 0.2s ease, left 0.2s ease, width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+}
+.tour-dialog {
+  position: fixed;
+  z-index: 9001;
+  width: min(340px, calc(100vw - 24px));
+  background: var(--paper-light);
+  border: 1px solid var(--ink);
+  box-shadow: 2px 2px 0 rgba(34, 35, 38, 0.16);
+  padding: 14px 16px 13px;
+  color: var(--ink);
+}
+.tour-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.tour-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.tour-skip-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  min-height: 28px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.tour-skip-btn:hover {
+  color: var(--ink);
+}
+.tour-title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.tour-body {
+  margin: 0 0 13px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.tour-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.tour-btn-secondary,
+.tour-btn-primary {
+  appearance: none;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 13px;
+  min-height: 32px;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+}
+.tour-btn-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+.tour-btn-secondary:hover {
+  background: var(--cream);
+}
+.tour-btn-primary {
+  background: var(--ink);
+  color: var(--paper-light);
+}
+.tour-btn-primary:hover {
+  background: var(--terra-dark);
+  border-color: var(--terra-dark);
+}
+.tour-prompt button:focus-visible,
+.tour-dialog button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.about-tour-btn {
+  margin-top: 6px;
+  min-height: 32px;
+  padding: 6px 13px;
+}
+
+@media (max-width: 860px) {
+  .tour-prompt {
+    right: 12px;
+    left: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+  }
+  .tour-prompt-close {
+    min-width: 40px;
+    min-height: 40px;
+    margin: -8px -8px -8px 0;
+  }
+  .tour-prompt-cta {
+    min-height: 40px;
+    padding: 8px 14px;
+  }
+  .tour-dialog.is-mobile {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    top: auto;
+    width: auto;
+  }
+  .tour-skip-btn {
+    min-height: 40px;
+    padding: 8px 10px;
+    margin: -6px -8px -6px 0;
+  }
+  .tour-btn-secondary,
+  .tour-btn-primary {
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-ring {
+    transition: none;
+  }
+}
+
