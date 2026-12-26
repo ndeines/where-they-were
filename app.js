@@ -1709,20 +1709,27 @@
     const total = rows.length;
     const places = b.places;
     const zones = b.zones;
-    const pCol = b.p, zCol = b.z, rCol = b.r, ageCol = b.age, ymCol = b.ym;
+    const pCol = b.p, zCol = b.z, rCol = b.r, ageCol = b.age, ymCol = b.ym, dCol = b.d;
 
     const byPlaceRows = new Array(places.length);
     const byPlaceRaw = new Array(places.length);
     const byPlaceMonths = new Array(places.length);
+    const placeYrMask = new Int32Array(places.length); // bits 0..26 for years 2000..2026
     const zoneCounts = new Int32Array(zones.length);
     const globalMonths = new Int32Array(12);
-    let pre2000 = 0, withDate = 0, withAge = 0;
-    let minYear = 9999, maxYear = 0;
+    const dowCounts = new Int32Array(7);
+    const yearCounts = new Map();
+    let pre2000 = 0, withDate = 0, withAge = 0, missingAge = 0;
+    let under1 = 0, under18 = 0, age80 = 0, age90 = 0, age100 = 0;
+    let nyCount = 0, validDayCount = 0;
+    let tot2000s = 0, tot2020s = 0, home2000s = 0, home2020s = 0, sw2000s = 0, sw2020s = 0;
+    let minYear = 9999, maxYear = 0, oldestPlace = null;
     const uniqueRawSeen = new Set();
 
     for (let k = 0; k < rows.length; k++) {
       const i = rows[k];
       const pi = pCol[i];
+      const plName = places[pi];
       if (!byPlaceRows[pi]) {
         byPlaceRows[pi] = [];
         byPlaceRaw[pi] = new Set();
@@ -1732,20 +1739,50 @@
       byPlaceRaw[pi].add(rCol[i]);
       uniqueRawSeen.add(rCol[i]);
       zoneCounts[zCol[i]]++;
-      if (ageCol[i] >= 0) withAge++;
+      const a = ageCol[i];
+      if (a >= 0) {
+        withAge++;
+        if (a === 0) under1++;
+        if (a < 18) under18++;
+        if (a >= 80) age80++;
+        if (a >= 90) age90++;
+        if (a >= 100) age100++;
+      } else {
+        missingAge++;
+      }
       const ym = ymCol[i];
       if (ym > 0) {
         withDate++;
         const y = yearOf(ym);
         const m = monthOf(ym);
+        const d = dCol ? dCol[i] : 0;
         if (y > 0) {
-          if (y < minYear) minYear = y;
+          if (y < minYear) { minYear = y; oldestPlace = plName; }
           if (y > maxYear) maxYear = y;
           if (y < 2000) pre2000++;
+          yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
+          if (y >= 2000 && y <= 2026) placeYrMask[pi] |= (1 << (y - 2000));
+          if (y >= 2000 && y <= 2009) {
+            tot2000s++;
+            if (plName === "Residence") home2000s++;
+            else if (plName === "Sidewalk & Bench") sw2000s++;
+          } else if (y >= 2020) {
+            tot2020s++;
+            if (plName === "Residence") home2020s++;
+            else if (plName === "Sidewalk & Bench") sw2020s++;
+          }
         }
         if (m >= 1 && m <= 12) {
           globalMonths[m - 1]++;
           byPlaceMonths[pi][m - 1]++;
+          if (y > 0 && d >= 1 && d <= 31) {
+            const dt = new Date(Date.UTC(y, m - 1, d));
+            if (dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d) {
+              dowCounts[dt.getUTCDay()]++;
+              validDayCount++;
+              if (m === 1 && d === 1) nyCount++;
+            }
+          }
         }
       }
     }
@@ -2019,6 +2056,7 @@
         lo_label: lbl(lo.name),
         hi_count: fmtNum(hi.count),
         lo_count: fmtNum(lo.count),
+        hi_share: sharePhrase(hi.count, hi.count + lo.count),
         med_bit: medBit,
         era_in: eraIn,
       }, site);
@@ -2074,7 +2112,43 @@
       }, site);
     });
 
-    // 28. Outdoor & transit cluster
+    // Additional quiet LA contrasts (direction-safe across every era)
+    const addRatioPair = (tplId, aName, bName, softWord = "about") => {
+      addPair(aName, bName, (a, b2, site) => {
+        const [hi, lo] = a.count >= b2.count ? [a, b2] : [b2, a];
+        pushTpl(tplId, {
+          hi_cap: capFirst(friendlyName(hi.name)),
+          hi_name: friendlyName(hi.name),
+          lo_name: friendlyName(lo.name),
+          hi_count: fmtNum(hi.count),
+          lo_count: fmtNum(lo.count),
+          ratio: approxRatio(hi.count / Math.max(1, lo.count), softWord),
+          era_in: eraIn,
+        }, site);
+      });
+    };
+    addRatioPair("pair_pool_ocean", "Pool & Hot Tub", "Ocean");
+    addRatioPair("pair_yard_hallway", "Yard & Patio", "Hallway & Stairs");
+    addRatioPair("pair_driveway_garage", "Driveway", "Garage");
+    addRatioPair("pair_bar_gas", "Bar & Restaurant", "Gas Station");
+    addRatioPair("pair_library_worship", "Library", "Place of Worship");
+    addRatioPair("pair_vacant_construction", "Vacant Lot", "Construction Site");
+    addRatioPair("pair_harbor_ship", "Harbor & Dock", "Ship & Boat");
+    addRatioPair("pair_morgue_cemetery", "Morgue & Funeral", "Cemetery");
+    addRatioPair("pair_basement_attic", "Basement", "Attic");
+    addRatioPair("pair_flood_canyon", "Flood Channel", "Canyon");
+    addRatioPair("pair_store_industrial", "Store & Office", "Industrial Site");
+    addRatioPair("pair_shooting_golf", "Shooting Range", "Golf Course");
+    addRatioPair("pair_ambulance_icu", "Ambulance", "ICU");
+
+    // Age milestone observations
+    if (under1 > 0) pushTpl("age_under_1", { count: fmtNum(under1), era_in: eraIn });
+    if (under18 > 0) pushTpl("age_under_18", { count: fmtNum(under18), era_in: eraIn });
+    if (age80 > 0) pushTpl("age_80_plus", { count: fmtNum(age80), era_in: eraIn });
+    if (age90 > 0) pushTpl("age_90_plus", { count: fmtNum(age90), era_in: eraIn });
+    if (age100 > 0) pushTpl("age_100_plus", { count: fmtNum(age100), era_in: eraIn });
+
+    // Clusters
     const outdoorNames = ["Street", "Sidewalk & Bench", "Freeway & Ramp", "Alley", "Vehicle & RV"];
     const outdoorSum = outdoorNames.reduce((acc, nm) => acc + (cMap.get(nm)?.count || 0), 0);
     if (outdoorSum > 0) {
@@ -2085,7 +2159,6 @@
       }, "Street");
     }
 
-    // 29. Water & Wild zone
     const wwIdx = zones.indexOf("Water & Wild");
     if (wwIdx >= 0 && zoneCounts[wwIdx] > 0) {
       pushTpl("cluster_water_wild", {
@@ -2095,7 +2168,29 @@
       }, "River");
     }
 
-    // 30–32. Calendar & seasons
+    const funIdx = zones.indexOf("Funerary & Forensic");
+    if (funIdx >= 0 && zoneCounts[funIdx] > 0) {
+      pushTpl("cluster_funerary", {
+        count: fmtNum(zoneCounts[funIdx]),
+        era_in: eraIn,
+      }, "Cemetery");
+    }
+
+    // 2000s vs 2020s structural shifts (All-years view only)
+    if (state.cohort === "all" && tot2000s >= 1000 && tot2020s >= 1000) {
+      pushTpl("era_shift_home_hospital", {
+        home_2000s: Math.round((home2000s / tot2000s) * 100),
+        home_2020s: Math.round((home2020s / tot2020s) * 100),
+      }, "Residence");
+      if (sw2000s > 0 && sw2020s > 0) {
+        pushTpl("era_shift_sidewalk", {
+          count_2000s: fmtNum(sw2000s),
+          count_2020s: fmtNum(sw2020s),
+        }, "Sidewalk & Bench");
+      }
+    }
+
+    // Calendar, days & seasons
     const monthSum = globalMonths.reduce((a, v) => a + v, 0);
     if (monthSum >= 12) {
       let peakM = 0, lowM = 0;
@@ -2119,7 +2214,43 @@
       }
     }
 
-    // 33. Strongest seasonal swing
+    // Day-of-week & holiday calendar patterns
+    if (validDayCount >= 365) {
+      const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      let peakD = 0, lowD = 0;
+      for (let d = 1; d < 7; d++) {
+        if (dowCounts[d] > dowCounts[peakD]) peakD = d;
+        if (dowCounts[d] < dowCounts[lowD]) lowD = d;
+      }
+      pushTpl("dow_peak_low", {
+        peak_day: DAY_NAMES[peakD],
+        peak_count: fmtNum(dowCounts[peakD]),
+        low_day: DAY_NAMES[lowD],
+        low_count: fmtNum(dowCounts[lowD]),
+        era_in: eraIn,
+      });
+    }
+    if (state.cohort === "all" && validDayCount >= 1000 && nyCount > 0) {
+      pushTpl("holiday_new_years", {
+        ny_count: fmtNum(nyCount),
+        avg_daily: fmtNum(Math.round(validDayCount / 365.25)),
+      });
+    }
+    if (yearCounts.size >= 2) {
+      let peakY = 0, peakYC = 0;
+      for (const [yr, cnt] of yearCounts.entries()) {
+        if (cnt > peakYC) { peakY = yr; peakYC = cnt; }
+      }
+      if (peakY > 0) {
+        pushTpl("year_peak", {
+          peak_year: peakY,
+          peak_count: fmtNum(peakYC),
+          era_in: eraIn,
+        });
+      }
+    }
+
+    // Strongest seasonal swing
     let bestSkew = null;
     for (const g of cGroups) {
       if (g.count < 100) continue;
@@ -2143,7 +2274,7 @@
       }, bestSkew.g.name);
     }
 
-    // 34–39. Life middle, completeness, time span & typed phrasing behind the names
+    // Life middle, completeness, continuity & typed phrasing behind the names
     if (baseMed != null && baseSt.p25 != null && baseSt.p75 != null) {
       pushTpl("archive_age_middle", {
         median: baseMed,
@@ -2162,6 +2293,13 @@
         era_in: eraIn,
       });
     }
+    if (missingAge > 0) {
+      pushTpl("archive_missing_age", {
+        missing_age: fmtNum(missingAge),
+        total: fmtNum(total),
+        era_in: eraIn,
+      });
+    }
     if (minYear < 9999 && maxYear > minYear) {
       pushTpl("archive_year_span", {
         min_year: minYear,
@@ -2169,6 +2307,22 @@
         years: maxYear - minYear + 1,
         era_in: eraIn,
       });
+    }
+    if (state.cohort === "all" && minYear < 9999 && oldestPlace) {
+      pushTpl("archive_oldest_record", {
+        min_year: minYear,
+        oldest_place: friendlyName(oldestPlace),
+      }, oldestPlace);
+    }
+    if (state.cohort === "all") {
+      const ALL_27_YRS = (1 << 27) - 1;
+      let everyYrCount = 0;
+      for (let pi = 0; pi < places.length; pi++) {
+        if ((placeYrMask[pi] & ALL_27_YRS) === ALL_27_YRS) everyYrCount++;
+      }
+      if (everyYrCount > 0) {
+        pushTpl("archive_every_year", { count_word: capFirst(numWord(everyYrCount)) });
+      }
     }
     if (state.cohort === "all" && withDate > 0 && pre2000 > 0) {
       pushTpl("archive_pre2000", { era_in: eraIn });
