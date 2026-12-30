@@ -127,7 +127,7 @@ window.OBSERVATIONS_CONFIG = {
     // --- Concentration & top places ---
     top2_share: {
       enabled: true,
-      text: "Most lives here end in familiar places — <strong>{top2_share}</strong> died {top1_at} or {top2_at}{era_in}.",
+      text: "Here most lives end in familiar places — <strong>{top2_share}</strong> died {top1_at} or {top2_at}{era_in}.",
     },
     top1_share: {
       enabled: true,
