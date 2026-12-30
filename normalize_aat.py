@@ -3,6 +3,10 @@
 Resolve LA County Coroner canonical death-location types to Getty AAT concepts
 using the live CC0 Getty Vocabularies SPARQL + Linked Art JSON APIs.
 Every AAT ID, preferred label, and parent hierarchy stored is verified live.
+
+Note: If canonical place categories are added, removed, renamed, merged, split,
+or re-ranked, reconcile assets/place_atlas.jpg (the About tab 73-place specimen
+atlas plate), its caption/alt text in index.html, and README.md to match.
 """
 import csv
 import json

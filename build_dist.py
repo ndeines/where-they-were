@@ -21,6 +21,7 @@ PUBLIC_FILES = [
     "assets/banner_afternoon.jpg",
     "assets/banner_dusk.jpg",
     "assets/banner_night.jpg",
+    "assets/place_atlas.jpg",
     "data/cases_bundle.json.gz",
     "CNAME",
     "robots.txt",

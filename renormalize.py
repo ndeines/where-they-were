@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Re-normalize canonical places/zones locally from existing CSV + JSON (no network calls)."""
+"""Re-normalize canonical places/zones locally from existing CSV + JSON (no network calls).
+
+Note: If canonical place categories are added, removed, renamed, merged, split,
+or re-ranked, reconcile assets/place_atlas.jpg (the About tab 73-place specimen
+atlas plate), its caption/alt text in index.html, and README.md to match.
+"""
 import csv
 import json
 import os

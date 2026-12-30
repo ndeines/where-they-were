@@ -26,6 +26,11 @@ default_src = scenes.get("dusk") or next(iter(scenes.values()), "")
 if default_src:
     html = html.replace('src="assets/banner_dusk.jpg"', f'src="{default_src}"')
 
+atlas_path = os.path.join(ROOT, "assets", "place_atlas.jpg")
+if os.path.exists(atlas_path):
+    atlas_b64 = base64.b64encode(open(atlas_path, "rb").read()).decode("ascii")
+    html = html.replace('src="assets/place_atlas.jpg"', f'src="data:image/jpeg;base64,{atlas_b64}"')
+
 gz_path = os.path.join(ROOT, "data", "cases_bundle.json.gz")
 json_path = os.path.join(ROOT, "data", "cases_bundle.json")
 

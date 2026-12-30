@@ -3,6 +3,10 @@
 Normalize the FULL 185k LA County Medical Examiner archive against Getty AAT,
 write the complete flat CSV (data/la_coroner_locations.csv), and build an
 ultra-compact columnar JSON + gzip bundle (data/cases_bundle.json & .gz).
+
+Note: If canonical place categories are added, removed, renamed, merged, split,
+or re-ranked, reconcile assets/place_atlas.jpg (the About tab 73-place specimen
+atlas plate), its caption/alt text in index.html, and README.md to match.
 """
 
 import csv

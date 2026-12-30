@@ -21,10 +21,15 @@ First and last names (`NameFirst`, `NameLast`) are **stripped immediately during
 - `index.html`, `styles.css`, `app.js` — Zero-dependency interactive web app (desktop & mobile responsive)
 - `standalone.html` — Single self-contained portable build (embeds gzipped 182,857-record bundle and all 4 street scenes)
 - `assets/banner_morning.jpg`, `banner_afternoon.jpg`, `banner_dusk.jpg`, `banner_night.jpg` — Matched architectural LA street scenes
+- `assets/place_atlas.jpg` — About tab floating specimen atlas plate (all 73 canonical places scaled by prevalence, `2 + 6 + 8×8 + 1` rows)
 - `fetch_data.py` & `fetch_full_archive.py` — Respectful public API fetchers (`me.lacounty.gov/wp-json/caseSearch/v1/`)
 - `renormalize.py` & `normalize_aat.py` — Canonical cleanup & Getty AAT CC0 resolver
 - `build_full_bundle.py` & `build_standalone.py` — Columnar-v2 gzip bundler, flat CSV exporter & standalone HTML builder
 - `data/cases_bundle.json`, `data/cases_bundle.json.gz`, `data/la_coroner_locations.csv`, `data/aat_mapping.json`
+
+## Maintenance Note — Reconciling Place Categories
+
+If any future changes add, remove, rename, merge, split, or substantially re-rank the canonical place categories in `renormalize.py` / `normalize_aat.py` / `build_full_bundle.py`, be sure to reconcile **`assets/place_atlas.jpg`** (plus its caption and `alt` text in `index.html`) so the About tab specimen plate stays 1:1 with the dataset.
 
 ## Running Locally
 
