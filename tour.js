@@ -11,7 +11,7 @@ window.TOUR_CONFIG = {
   storageKey: "wtw_tour_v1_seen",
   prompt: {
     title: "First time here?",
-    body: "Exploring 182,857 deaths brought to the LA County Medical Examiner (1941–2026).",
+    body: "Exploring deaths brought to the LA County Medical Examiner (mostly 2000 onward).",
     cta: "Take tour →",
     dismissLabel: "Dismiss guide invitation",
   },

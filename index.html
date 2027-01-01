@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Where They Were — Los Angeles County</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe7d6' stroke='%231f2023' stroke-width='3'/%3E%3Crect x='6' y='12' width='20' height='14' fill='%237e96a8' stroke='%231f2023' stroke-width='2'/%3E%3Cpolygon points='4,13 16,5 28,13' fill='%23c87b64' stroke='%231f2023' stroke-width='2'/%3E%3Crect x='13' y='18' width='6' height='8' fill='%23d8b36a' stroke='%231f2023' stroke-width='1.5'/%3E%3C/svg%3E" />
-  <meta name="description" content="Where They Were — a quiet explorer for the places where people died across 182,857 Los Angeles County Medical Examiner public records (1941–2026)." />
+  <meta name="description" content="Where They Were — a quiet explorer for the places where people died across 183,100 Los Angeles County Medical Examiner public records (mostly 2000–2026)." />
   <link rel="canonical" href="https://wheretheywere.la/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="where they were" />
   <meta property="og:title" content="where they were — Los Angeles County" />
-  <meta property="og:description" content="A quiet visual explorer of where people died across 182,857 anonymized Los Angeles County Medical Examiner public records (1941–2026)." />
+  <meta property="og:description" content="A quiet visual explorer of where people died across 183,100 anonymized Los Angeles County Medical Examiner public records (mostly 2000–2026)." />
   <meta property="og:url" content="https://wheretheywere.la/" />
   <meta property="og:image" content="https://wheretheywere.la/assets/banner_dusk.jpg" />
   <meta property="og:image:width" content="1280" />
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="Quiet twilight Los Angeles street corner with empty bench and glowing streetlamp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="where they were — Los Angeles County" />
-  <meta name="twitter:description" content="A quiet visual explorer of where people died across 182,857 anonymized Los Angeles County Medical Examiner public records (1941–2026)." />
+  <meta name="twitter:description" content="A quiet visual explorer of where people died across 183,100 anonymized Los Angeles County Medical Examiner public records (mostly 2000–2026)." />
   <meta name="twitter:image" content="https://wheretheywere.la/assets/banner_dusk.jpg" />
   <meta name="twitter:image:alt" content="Quiet twilight Los Angeles street corner with empty bench and glowing streetlamp" />
   <script type="application/ld+json">
@@ -29,13 +29,13 @@
           "@type": "WebSite",
           "name": "where they were",
           "url": "https://wheretheywere.la/",
-          "description": "A quiet visual explorer of where people died across 182,857 anonymized Los Angeles County Medical Examiner public records (1941–2026)."
+          "description": "A quiet visual explorer of where people died across 183,100 anonymized Los Angeles County Medical Examiner public records (mostly 2000–2026)."
         },
         {
           "@type": "Dataset",
           "name": "where they were — Los Angeles County Medical Examiner Location of Death Archive",
           "url": "https://wheretheywere.la/",
-          "description": "182,857 anonymized public records (1941–2026) from the Los Angeles County Department of Medical Examiner, organized into 73 canonical place categories mapped against Getty's CC0 Art & Architecture Thesaurus (AAT).",
+          "description": "183,100 anonymized public records (mostly 2000–2026, with 396 sparse earlier entries back to 1941) from the Los Angeles County Department of Medical Examiner, organized into 73 canonical place categories mapped against Getty's CC0 Art & Architecture Thesaurus (AAT).",
           "temporalCoverage": "1941/2026",
           "spatialCoverage": {
             "@type": "Place",
@@ -73,7 +73,7 @@
           <button type="button" class="brand-btn" id="homeBrandBtn">where they were<span class="sr-only"> — return to explorer</span></button>
         </h1>
         <div class="masthead-meta-row">
-          <span class="masthead-meta" id="metaSubLine">LA County &middot; 183,100 deaths brought to the Medical Examiner (1941&ndash;2026)</span>
+          <span class="masthead-meta" id="metaSubLine">LA County &middot; 183,100 deaths brought to the Medical Examiner (mostly 2000&ndash;2026)</span>
           <span class="masthead-meta-sep" aria-hidden="true">&middot;</span>
           <button type="button" class="pull-signal-btn" id="lastPullBtn" title="View archive freshness and monthly refresh details">
             <span class="pull-signal-dot" aria-hidden="true"></span><span id="lastPullLabel">Pulled Jan 1, 2027</span>
@@ -421,7 +421,7 @@
             <h2 class="about-heading">About this archive</h2>
             <p>
               <strong>Where They Were</strong> is a quiet place to look at a single detail inside a vast civic record: the setting in which someone&rsquo;s life ended.
-              It holds <strong id="aboutSampleCount">183,100 anonymized public records (1941&ndash;2026)</strong> drawn from the
+              It holds <strong id="aboutSampleCount">183,100 anonymized public records (mostly 2000&ndash;2026)</strong> drawn from the
               <a href="https://me.lacounty.gov/case-search/" target="_blank" rel="noopener">Los Angeles County Department of Medical Examiner</a>
               (<span id="aboutTotalCount">185,839</span> archived rows minus <span id="aboutExcludedCount">2,739</span> blank or unresolvable entries; see <em>What this archive leaves out</em> below).
             </p>
@@ -506,12 +506,14 @@
                 Short phrases like <code>STREET</code>, <code>SIDEWALK</code>, or <code>VEHICLE</code> also never tell you whether someone had a home nearby.
               </li>
               <li>
-                <strong>Thin early decades (1941&ndash;1999):</strong> Although the oldest entries reach back to 1941, the online archive only becomes dense
-                after 2000. The <em>Years</em> chart in <em>Rarity &amp; time</em> focuses on 2000&ndash;2026 so modern patterns remain readable, and flags
-                any earlier records omitted from that chart.
+                <strong>Thin early years (396 pre-2000 entries, including one dated 1941):</strong> Roughly <strong>99.8% of the archive</strong>
+                falls in 2000&ndash;2026 (182,704 records). Earlier rows include 395 sparse entries from 1992&ndash;1999 (310 of them in 1999) plus a
+                single outlier dated <code>1941-01-30</code> (<code>2006-05251</code>, a 2006-numbered <em>Cemetery</em> case), kept here as published.
+                The <em>Years</em> chart in <em>Rarity &amp; time</em> focuses on 2000 onward so modern patterns remain readable, and flags any earlier
+                records omitted from that chart.
               </li>
               <li>
-                <strong>Gathering typed shorthand into 73 places:</strong> Across eight decades, investigators typed
+                <strong>Gathering typed shorthand into 73 places:</strong> Across more than three decades, investigators typed
                 <strong>1,755 different descriptions</strong>&mdash;including six-character legacy truncations (<code>FREEBA</code>, <code>BUSSTO</code>, <code>AQUEDU</code>),
                 hospital abbreviations, and typos (<code>Hopsital</code>, <code>Steet</code>, <code>Trailp</code>). Deterministic rules gather those strings into
                 <strong>73 plain place names</strong>, verified internally against Getty&rsquo;s CC0 Art &amp; Architecture Thesaurus (see the collapsible reference below).
@@ -645,7 +647,7 @@
             <ul class="about-sources">
               <li>
                 <a href="https://me.lacounty.gov/case-search/" target="_blank" rel="noopener">Los Angeles County Department of Medical Examiner &mdash; Case Search</a>
-                <span>Primary public records archive (1941&ndash;2026)</span>
+                <span>Primary public records archive (mostly 2000&ndash;2026, with sparse earlier entries)</span>
               </li>
               <li>
                 <a href="https://www.getty.edu/research/tools/vocabularies/aat/" target="_blank" rel="noopener">Getty Art &amp; Architecture Thesaurus (AAT)</a>

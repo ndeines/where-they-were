@@ -385,11 +385,11 @@ window.OBSERVATIONS_CONFIG = {
     },
     archive_year_span: {
       enabled: true,
-      text: "These records span <strong>{min_year} to {max_year}</strong> — {years} years of Los Angeles, kept one brief line at a time.",
+      text: "Nearly everything here falls in <strong>2000 to {max_year}</strong> — {years} years of Los Angeles, plus a few hundred earlier entries.",
     },
     archive_oldest_record: {
       enabled: true,
-      text: "The oldest entry in the county’s online archive dates to <strong>{min_year}</strong>, recorded at {oldest_place}.",
+      text: "One lone outlier is dated <strong>{min_year}</strong> (a cemetery case numbered in 2006), fifty-one years before the rest begin in 1992.",
     },
     archive_every_year: {
       enabled: true,

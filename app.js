@@ -702,14 +702,14 @@
     if (state.cohort === "2020s") return `2020–${String(endY).slice(2)}`;
     if (state.cohort === "2010s") return "2010–19";
     if (state.cohort === "pre2010") return "pre-2010";
-    return `1941–${endY}`;
+    return `mostly 2000–${endY}`;
   }
 
   function renderHeader() {
     const meta = state.bundle.meta;
     const endY = archiveEndYear();
-    const minY = meta.dateMin ? meta.dateMin.slice(0, 4) : "1941";
     const eraLbl = eraLabel();
+    const spanLbl = `mostly 2000–${endY}`;
     const recentBtn = document.querySelector('[data-cohort="2020s"]');
     if (recentBtn) recentBtn.textContent = `2020–${String(endY).slice(2)}`;
     if (els.recordsEraSelect) {
@@ -723,8 +723,8 @@
     if (els.modeRawBtn) els.modeRawBtn.textContent = `Raw Entries (${fmtNum(meta.uniqueRawPlaces)})`;
     if (meta.fetchedAt) {
       const scopeNote = state.cohort === "all"
-        ? `${fmtNum(meta.sampleCount)} unique anonymized records, ${minY}–${endY}`
-        : `Showing ${fmtNum(state.totalRows)} ${eraLbl} records of ${fmtNum(meta.sampleCount)} total (${minY}–${endY})`;
+        ? `${fmtNum(meta.sampleCount)} unique anonymized records, ${spanLbl}`
+        : `Showing ${fmtNum(state.totalRows)} ${eraLbl} records of ${fmtNum(meta.sampleCount)} total (${spanLbl})`;
       const accessed = formatIsoDate(meta.fetchedAt, false);
       const accessedFull = formatIsoDate(meta.fetchedAt, true);
       const latestCase = meta.dateMax ? formatIsoDate(meta.dateMax, false) : "";
@@ -740,7 +740,7 @@
 
       // Keep About tab freshness box and headline counts synchronized with monthly pulls
       const elSample = $("aboutSampleCount");
-      if (elSample) elSample.textContent = `${fmtNum(meta.sampleCount)} anonymized public records (${minY}–${endY})`;
+      if (elSample) elSample.textContent = `${fmtNum(meta.sampleCount)} anonymized public records (${spanLbl})`;
       const elTotal = $("aboutTotalCount");
       if (elTotal && meta.archiveTotalRecords) elTotal.textContent = fmtNum(meta.archiveTotalRecords);
       const elExcl = $("aboutExcludedCount");
@@ -2371,11 +2371,11 @@
         era_in: eraIn,
       });
     }
-    if (minYear < 9999 && maxYear > minYear) {
+    if (state.cohort === "all" && endY >= 2000) {
       pushTpl("archive_year_span", {
         min_year: minYear,
-        max_year: maxYear,
-        years: maxYear - minYear + 1,
+        max_year: endY,
+        years: endY - 2000 + 1,
         era_in: eraIn,
       });
     }
