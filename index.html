@@ -72,7 +72,13 @@
         <h1 class="comic-title">
           <button type="button" class="brand-btn" id="homeBrandBtn">where they were<span class="sr-only"> — return to explorer</span></button>
         </h1>
-        <span class="masthead-meta" id="metaSubLine">LA County &middot; 182,857 deaths brought to the Medical Examiner (1941&ndash;2026)</span>
+        <div class="masthead-meta-row">
+          <span class="masthead-meta" id="metaSubLine">LA County &middot; 183,100 deaths brought to the Medical Examiner (1941&ndash;2026)</span>
+          <span class="masthead-meta-sep" aria-hidden="true">&middot;</span>
+          <button type="button" class="pull-signal-btn" id="lastPullBtn" title="View archive freshness and monthly refresh details">
+            <span class="pull-signal-dot" aria-hidden="true"></span><span id="lastPullLabel">Pulled Jan 1, 2027</span>
+          </button>
+        </div>
       </div>
 
       <nav class="masthead-toolbar" aria-label="Primary controls">
@@ -415,9 +421,9 @@
             <h2 class="about-heading">About this archive</h2>
             <p>
               <strong>Where They Were</strong> is a quiet place to look at a single detail inside a vast civic record: the setting in which someone&rsquo;s life ended.
-              It holds <strong>182,857 anonymized public records (1941&ndash;2026)</strong> drawn from the
+              It holds <strong id="aboutSampleCount">183,100 anonymized public records (1941&ndash;2026)</strong> drawn from the
               <a href="https://me.lacounty.gov/case-search/" target="_blank" rel="noopener">Los Angeles County Department of Medical Examiner</a>
-              (185,445 archived rows minus 2,588 blank or unresolvable entries; see <em>What this archive leaves out</em> below).
+              (<span id="aboutTotalCount">185,839</span> archived rows minus <span id="aboutExcludedCount">2,739</span> blank or unresolvable entries; see <em>What this archive leaves out</em> below).
             </p>
             <p>
               Most public mortality pages count causes or map homicides. This one lingers on geography&mdash;bedrooms, hospitals, curbs, motels,
@@ -429,6 +435,25 @@
               Everything runs quietly in your browser from one compressed file&mdash;no account required. Aggregate usage counts are recorded
               with Google Analytics and Tag Manager (never names, case numbers, or search queries; see <em>Privacy</em> below).
             </p>
+            <div class="about-freshness" id="aboutFreshness" aria-label="Archive update status">
+              <dl class="about-freshness-grid">
+                <div>
+                  <dt>Last pulled</dt>
+                  <dd id="freshLastPulled">Jan 1, 2027</dd>
+                </div>
+                <div>
+                  <dt>Cases through</dt>
+                  <dd id="freshDateMax">Dec 31, 2026</dd>
+                </div>
+                <div>
+                  <dt>Update schedule</dt>
+                  <dd id="freshSchedule">Monthly (1st)</dd>
+                </div>
+              </dl>
+              <p class="about-freshness-note" id="freshNote">
+                Refreshed automatically on the 1st of each month using a small incremental query of recent records.
+              </p>
+            </div>
             <p>
               <button type="button" class="quiet-btn about-tour-btn" id="replayTourBtn">Take a quick tour &rarr;</button>
             </p>
@@ -449,7 +474,7 @@
                 alt="An archival illustration of all 73 Los Angeles County place categories rendered as floating isometric architectural miniatures on cream paper, arranged from largest to smallest by prevalence: a large hospital and residence at top, stepping down through streets, vehicles, sidewalks, motels, freeways, and everyday spaces to rare corners like a hyperbaric chamber, shipping container, pier, library, golf green, campground tent, and a single tiny Ferris wheel centered alone at the bottom."
               />
               <figcaption class="about-atlas-caption">
-                All 73 canonical places, drawn in order of prevalence across 182,857 records&mdash;from
+                All 73 canonical places, drawn in order of prevalence across <span id="aboutAtlasCount">183,100</span> records&mdash;from
                 <em>Hospital</em> and <em>Residence</em> above to a single recorded <em>Amusement Park</em> below.
               </figcaption>
             </figure>
@@ -647,7 +672,7 @@
     </section>
 
     <footer class="quiet-footer global-footer">
-      <span id="footerSource">Los Angeles County Medical Examiner public archive &middot; Names removed &middot; Data accessed Dec 23, 2026.</span>
+      <span id="footerSource">Los Angeles County Medical Examiner public archive &middot; Names removed &middot; Last pulled Jan 1, 2027 (cases through Dec 31, 2026) &middot; Refreshed monthly.</span>
       &nbsp;&middot;&nbsp;
       <button type="button" class="link-btn footer-link" id="footerPrivacyBtn">Privacy &amp; license</button>
     </footer>

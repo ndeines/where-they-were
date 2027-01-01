@@ -678,16 +678,44 @@
   /* ==========================================================================
      Renderers
      ========================================================================== */
+  function archiveEndYear() {
+    const meta = state.bundle && state.bundle.meta;
+    const y = meta && meta.dateMax ? Number(String(meta.dateMax).slice(0, 4)) : 0;
+    return y >= 2026 ? y : 2026;
+  }
+
+  function formatIsoDate(iso, withTime) {
+    if (!iso) return "—";
+    const s = String(iso);
+    // Avoid timezone shift on plain YYYY-MM-DD strings
+    const d = /^\d{4}-\d{2}-\d{2}$/.test(s) ? new Date(`${s}T12:00:00Z`) : new Date(s);
+    if (isNaN(d.getTime())) return s.slice(0, 10);
+    const datePart = d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+    if (!withTime) return datePart;
+    const hh = String(d.getUTCHours()).padStart(2, "0");
+    const mm = String(d.getUTCMinutes()).padStart(2, "0");
+    return `${datePart} (${hh}:${mm} UTC)`;
+  }
+
   function eraLabel() {
-    if (state.cohort === "2020s") return "2020–26";
+    const endY = archiveEndYear();
+    if (state.cohort === "2020s") return `2020–${String(endY).slice(2)}`;
     if (state.cohort === "2010s") return "2010–19";
     if (state.cohort === "pre2010") return "pre-2010";
-    return "1941–2026";
+    return `1941–${endY}`;
   }
 
   function renderHeader() {
     const meta = state.bundle.meta;
+    const endY = archiveEndYear();
+    const minY = meta.dateMin ? meta.dateMin.slice(0, 4) : "1941";
     const eraLbl = eraLabel();
+    const recentBtn = document.querySelector('[data-cohort="2020s"]');
+    if (recentBtn) recentBtn.textContent = `2020–${String(endY).slice(2)}`;
+    if (els.recordsEraSelect) {
+      const opt = els.recordsEraSelect.querySelector('option[value="2020s"]');
+      if (opt) opt.textContent = `2020–${String(endY).slice(2)}`;
+    }
     els.metaSubLine.textContent = `LA County · ${fmtNum(state.totalRows)} deaths brought to the Medical Examiner (${eraLbl})`;
     els.railAllCount.textContent = `(${fmtNum(state.groups.length)})`;
     els.railRareCount.textContent = `(${fmtNum(state.groups.filter((g) => g.count <= 15).length)})`;
@@ -695,14 +723,51 @@
     if (els.modeRawBtn) els.modeRawBtn.textContent = `Raw Entries (${fmtNum(meta.uniqueRawPlaces)})`;
     if (meta.fetchedAt) {
       const scopeNote = state.cohort === "all"
-        ? `${fmtNum(meta.sampleCount)} unique anonymized records, ${meta.dateMin.slice(0, 4)}–${meta.dateMax.slice(0, 4)}`
-        : `Showing ${fmtNum(state.totalRows)} ${eraLbl} records of ${fmtNum(meta.sampleCount)} total (${meta.dateMin.slice(0, 4)}–${meta.dateMax.slice(0, 4)})`;
-      const d = new Date(meta.fetchedAt);
-      const accessed = isNaN(d.getTime())
-        ? meta.fetchedAt.slice(0, 10)
-        : d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
+        ? `${fmtNum(meta.sampleCount)} unique anonymized records, ${minY}–${endY}`
+        : `Showing ${fmtNum(state.totalRows)} ${eraLbl} records of ${fmtNum(meta.sampleCount)} total (${minY}–${endY})`;
+      const accessed = formatIsoDate(meta.fetchedAt, false);
+      const accessedFull = formatIsoDate(meta.fetchedAt, true);
+      const latestCase = meta.dateMax ? formatIsoDate(meta.dateMax, false) : "";
+      const cadenceNote = meta.updateSchedule === "monthly" ? " · Refreshed monthly" : "";
+      const caseNote = latestCase ? ` (cases through ${latestCase})` : "";
+
+      if (els.lastPullLabel) els.lastPullLabel.textContent = `Pulled ${accessed}`;
+      if (els.lastPullBtn) {
+        els.lastPullBtn.title = `Last pulled ${accessedFull}${caseNote} · Refreshed monthly (click for details)`;
+      }
       els.footerSource.textContent =
-        `LA County Medical Examiner public archive (${scopeNote}) · Names removed · Data accessed ${accessed}.`;
+        `LA County Medical Examiner public archive (${scopeNote}) · Names removed · Last pulled ${accessed}${caseNote}${cadenceNote}.`;
+
+      // Keep About tab freshness box and headline counts synchronized with monthly pulls
+      const elSample = $("aboutSampleCount");
+      if (elSample) elSample.textContent = `${fmtNum(meta.sampleCount)} anonymized public records (${minY}–${endY})`;
+      const elTotal = $("aboutTotalCount");
+      if (elTotal && meta.archiveTotalRecords) elTotal.textContent = fmtNum(meta.archiveTotalRecords);
+      const elExcl = $("aboutExcludedCount");
+      if (elExcl && meta.excludedUnspecifiedCount != null) elExcl.textContent = fmtNum(meta.excludedUnspecifiedCount);
+      const elAtlas = $("aboutAtlasCount");
+      if (elAtlas) elAtlas.textContent = fmtNum(meta.sampleCount);
+      const elPulled = $("freshLastPulled");
+      if (elPulled) elPulled.textContent = accessed;
+      const elDateMax = $("freshDateMax");
+      if (elDateMax) elDateMax.textContent = latestCase || "—";
+      const elSchedule = $("freshSchedule");
+      if (elSchedule) elSchedule.textContent = meta.updateSchedule === "monthly" ? "Monthly (1st)" : "Manual";
+      const elNote = $("freshNote");
+      if (elNote) {
+        const added = Number(meta.lastPullAdded || 0);
+        const updated = Number(meta.lastPullUpdated || 0);
+        const pages = Number(meta.lastPullPages || 0);
+        if (pages > 0) {
+          const deltaBits = [];
+          if (added > 0) deltaBits.push(`added ${fmtNum(added)} new record${added === 1 ? "" : "s"}`);
+          if (updated > 0) deltaBits.push(`updated ${fmtNum(updated)}`);
+          const deltaStr = deltaBits.length ? deltaBits.join(" and ") : "confirmed no new changes";
+          elNote.textContent = `Most recent pull checked ${pages} recent page${pages === 1 ? "" : "s"} on ${accessedFull} and ${deltaStr}.`;
+        } else {
+          elNote.textContent = `Most recent pull completed ${accessedFull}. Refreshed monthly using a small incremental query of recent records.`;
+        }
+      }
     }
   }
 
@@ -1046,7 +1111,8 @@
 
   function renderTimePanel(g, mCounts, yCounts) {
     const isYear = state.timeMode === "year";
-    els.timePanelCaption.textContent = isYear ? "Yearly trend (2000–2026)" : "Deaths by month";
+    const endY = archiveEndYear();
+    els.timePanelCaption.textContent = isYear ? `Yearly trend (2000–${endY})` : "Deaths by month";
     els.calendarGrid.hidden = isYear;
     if (els.calendarKey) els.calendarKey.hidden = isYear;
     els.yearChart.hidden = !isYear;
@@ -1104,9 +1170,9 @@
         el.addEventListener("blur", hideTooltip);
       });
     } else {
-      // Yearly sparkbars (2000–2026); note pre-2000 sparsity transparently
+      // Yearly sparkbars (2000–present); note pre-2000 sparsity transparently
       const yrs = [];
-      for (let y = 2000; y <= 2026; y++) yrs.push(y);
+      for (let y = 2000; y <= endY; y++) yrs.push(y);
       const vals = yrs.map((y) => yCounts.get(y) || 0);
       const shownTotal = vals.reduce((a, b2) => a + b2, 0);
       const pre2000 = Math.max(0, g.count - shownTotal);
@@ -1122,8 +1188,8 @@
       const barW = Math.max(4, stepW * 0.72);
 
       const parts = [
-        `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yearly deaths from 2000 to 2026 for ${esc(g.label)}">`,
-        `<title>Yearly deaths (2000–2026) for ${esc(g.label)}, peak ${peakY}</title>`,
+        `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Yearly deaths from 2000 to ${endY} for ${esc(g.label)}">`,
+        `<title>Yearly deaths (2000–${endY}) for ${esc(g.label)}, peak ${peakY}</title>`,
       ];
       [0, Math.round(maxV / 2), maxV].forEach((t) => {
         const y = pad.top + ch - (t / maxV) * ch;
@@ -1136,7 +1202,7 @@
         const bx = pad.left + i * stepW + (stepW - barW) / 2;
         const by = pad.top + ch - bh;
         parts.push(`<rect class="yr-bar" tabindex="0" role="img" aria-label="${y}: ${fmtNum(v)} cases" x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(0, bh).toFixed(1)}" fill="${y === peakY ? "#c87b64" : "#7e96a8"}" stroke="#222326" stroke-width="0.5" data-y="${y}" data-v="${v}" style="cursor:crosshair;"/>`);
-        if (y === 2000 || y === 2010 || y === 2020 || y === 2026) {
+        if (y === 2000 || y === 2010 || y === 2020 || y === endY) {
           parts.push(`<text x="${(bx + barW / 2).toFixed(1)}" y="${H - 9}" text-anchor="middle" fill="#555652" font-size="11" font-family="monospace">'${String(y).slice(2)}</text>`);
         }
       });
@@ -1401,7 +1467,7 @@
       tableRows.reverse();
     } else if (era === "2020s") {
       tableRows = tableRows.filter((idx) => yearOf(b.ym[idx]) >= 2020);
-      eraMeta = " from 2020–26";
+      eraMeta = ` from 2020–${String(archiveEndYear()).slice(2)}`;
     } else if (era === "2010s") {
       tableRows = tableRows.filter((idx) => { const y = yearOf(b.ym[idx]); return y >= 2010 && y <= 2019; });
       eraMeta = " from 2010–19";
@@ -1715,7 +1781,8 @@
     const byPlaceRows = new Array(places.length);
     const byPlaceRaw = new Array(places.length);
     const byPlaceMonths = new Array(places.length);
-    const placeYrMask = new Int32Array(places.length); // bits 0..26 for years 2000..2026
+    const endY = archiveEndYear();
+    const placeYrSets = new Array(places.length); // active years in 2000..endY
     const zoneCounts = new Int32Array(zones.length);
     const globalMonths = new Int32Array(12);
     const dowCounts = new Int32Array(7);
@@ -1762,7 +1829,10 @@
           if (y > maxYear) maxYear = y;
           if (y < 2000) pre2000++;
           yearCounts.set(y, (yearCounts.get(y) || 0) + 1);
-          if (y >= 2000 && y <= 2026) placeYrMask[pi] |= (1 << (y - 2000));
+          if (y >= 2000 && y <= endY) {
+            if (!placeYrSets[pi]) placeYrSets[pi] = new Set();
+            placeYrSets[pi].add(y);
+          }
           if (y >= 2000 && y <= 2009) {
             tot2000s++;
             if (plName === "Residence") home2000s++;
@@ -2316,13 +2386,16 @@
       }, oldestPlace);
     }
     if (state.cohort === "all") {
-      const ALL_27_YRS = (1 << 27) - 1;
+      const targetYears = endY - 2000 + 1;
       let everyYrCount = 0;
       for (let pi = 0; pi < places.length; pi++) {
-        if ((placeYrMask[pi] & ALL_27_YRS) === ALL_27_YRS) everyYrCount++;
+        if (placeYrSets[pi] && placeYrSets[pi].size >= targetYears) everyYrCount++;
       }
       if (everyYrCount > 0) {
-        pushTpl("archive_every_year", { count_word: capFirst(numWord(everyYrCount)) });
+        pushTpl("archive_every_year", {
+          count_word: capFirst(numWord(everyYrCount)),
+          max_year: endY,
+        });
       }
     }
     if (state.cohort === "all" && withDate > 0 && pre2000 > 0) {
@@ -2514,6 +2587,13 @@
         setAboutOpen(true, false);
         const sec = $("aboutPrivacy");
         if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+    if (els.lastPullBtn) {
+      els.lastPullBtn.addEventListener("click", () => {
+        setAboutOpen(true, false);
+        const sec = $("aboutFreshness");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
       });
     }
     const replayTourBtn = $("replayTourBtn");
@@ -2792,7 +2872,7 @@
   async function init() {
     [
       "homeBrandBtn", "aboutToggleBtn", "aboutPage", "aboutBackTopBtn", "aboutBackFootBtn", "aboutAatTableBody", "explorerMain", "filtersActiveDot",
-      "metaSubLine", "mobileSitesToggle", "sitesDrawer", "randomRareBtn", "optionsToggleBtn", "optionsShelf",
+      "metaSubLine", "lastPullBtn", "lastPullLabel", "mobileSitesToggle", "sitesDrawer", "randomRareBtn", "optionsToggleBtn", "optionsShelf",
       "modeCanonicalBtn", "modeRawBtn", "zoneFilter", "sortSelect",
       "exportCsvBtn", "csvMenu", "exportSiteCsvBtn", "exportSiteMeta", "exportFilteredCsvBtn", "exportFilteredMeta", "exportFullCsvBtn", "exportFullMeta",
       "locationSearch", "railAllBtn", "railRareBtn", "railAllCount", "railRareCount", "railRawNotice", "railBackGroupedBtn", "locationList", "railFoot",

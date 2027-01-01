@@ -22,10 +22,16 @@ First and last names (`NameFirst`, `NameLast`) are **stripped immediately during
 - `standalone.html` — Single self-contained portable build (embeds gzipped 182,857-record bundle and all 4 street scenes)
 - `assets/banner_morning.jpg`, `banner_afternoon.jpg`, `banner_dusk.jpg`, `banner_night.jpg` — Matched architectural LA street scenes
 - `assets/place_atlas.jpg` — About tab floating specimen atlas plate (all 73 canonical places scaled by prevalence, `2 + 6 + 8×8 + 1` rows)
-- `fetch_data.py` & `fetch_full_archive.py` — Respectful public API fetchers (`me.lacounty.gov/wp-json/caseSearch/v1/`)
+- `fetch_data.py` & `fetch_full_archive.py` — Respectful full-archive public API fetchers (`me.lacounty.gov/wp-json/caseSearch/v1/`)
+- `update_archive.py` — Respectful incremental monthly updater (re-checks recent pages with a 45-day overlap window and rewrites `data/cases_bundle.json.gz` atomically)
+- `.github/workflows/monthly-update.yml` — Scheduled GitHub Actions workflow running on the 1st of each month (`11:17 UTC`) to refresh data and redeploy Pages
 - `renormalize.py` & `normalize_aat.py` — Canonical cleanup & Getty AAT CC0 resolver
 - `build_full_bundle.py` & `build_standalone.py` — Columnar-v2 gzip bundler, flat CSV exporter & standalone HTML builder
 - `data/cases_bundle.json`, `data/cases_bundle.json.gz`, `data/la_coroner_locations.csv`, `data/aat_mapping.json`
+
+## Automated Monthly Updates
+
+`.github/workflows/monthly-update.yml` runs `update_archive.py` on the **1st of each month at 11:17 UTC** (and can be triggered manually with `workflow_dispatch`, including a `dry_run` toggle). It fetches only recent `pageSize=1000` pages back to a 45-day overlap window (usually 2 requests), strips names immediately in memory, commits any updated `data/cases_bundle.json.gz`, and redeploys GitHub Pages.
 
 ## Maintenance Note — Reconciling Place Categories
 

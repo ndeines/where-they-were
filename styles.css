@@ -132,10 +132,64 @@ body {
   color: var(--terra-dark);
 }
 
+.masthead-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  min-width: 0;
+}
+
 .masthead-meta {
   font-size: 11.5px;
   color: var(--ink-muted);
   white-space: nowrap;
+}
+
+.masthead-meta-sep {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+}
+
+.pull-signal-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  color: var(--slate-dark);
+  white-space: nowrap;
+  cursor: pointer;
+  border-bottom: 1px dotted transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.pull-signal-btn:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink-muted);
+}
+
+.pull-signal-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+  border: 0.75px solid var(--slate-dark);
+  flex-shrink: 0;
+}
+
+@media (max-width: 760px) {
+  .masthead-meta-sep {
+    display: none;
+  }
+  .pull-signal-btn {
+    min-height: 30px;
+    padding: 4px 2px;
+  }
 }
 
 .masthead-toolbar {
@@ -1730,6 +1784,47 @@ body {
   border-bottom: 0;
   margin-bottom: 4px;
   padding-bottom: 4px;
+}
+.about-freshness {
+  margin: 14px 0 12px;
+  padding: 10px 14px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+}
+.about-freshness-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 16px;
+  margin: 0;
+}
+.about-freshness-grid dt {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+.about-freshness-grid dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.about-freshness-note {
+  margin: 8px 0 0 !important;
+  padding-top: 7px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+@media (max-width: 560px) {
+  .about-freshness-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
 }
 .about-atlas-section {
   padding-top: 2px;

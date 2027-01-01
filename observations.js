@@ -393,7 +393,7 @@ window.OBSERVATIONS_CONFIG = {
     },
     archive_every_year: {
       enabled: true,
-      text: "<strong>{count_word} kinds of places</strong> appear in every single year from 2000 through 2026 without a quiet year.",
+      text: "<strong>{count_word} kinds of places</strong> appear in every single year from 2000 through {max_year} without a quiet year.",
     },
     archive_pre2000: {
       enabled: true,
